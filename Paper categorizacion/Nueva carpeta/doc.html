@@ -1,0 +1,2976 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+
+<title>Documento de análisis</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+</style>
+
+
+<script src="doc_files/libs/clipboard/clipboard.min.js"></script>
+<script src="doc_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="doc_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="doc_files/libs/quarto-html/popper.min.js"></script>
+<script src="doc_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="doc_files/libs/quarto-html/anchor.min.js"></script>
+<link href="doc_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="doc_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="doc_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="doc_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="doc_files/libs/bootstrap/bootstrap-bb462d781dde1847d9e3ccf7736099dd.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<script src="doc_files/libs/kePrint-0.0.1/kePrint.js"></script>
+
+<link href="doc_files/libs/lightable-0.0.1/lightable.css" rel="stylesheet">
+
+
+
+</head>
+
+<body class="fullcontent quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">Documento de análisis</h1>
+</div>
+
+
+
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<p>El análisis de los determinantes en la categorización de la maternidad futura se realizó mediante la estimación de un modelo logit ordinal, utilizando la variable dependiente <em>potential_ord</em>, la cual consiste en una codificación ascendente que va desde la intención más próxima hasta la postergación definitiva (desde “Próximos 2 años” hasta “Nunca”).</p>
+<p>Nota de interpretación: Los coeficientes positivos indican una mayor probabilidad de situar el perfil en categorías de mayor retraso, mientras que los coeficientes negativos sugieren una percepción de la maternidad más inminente.</p>
+<div class="cell">
+<div id="tbl-1" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Maternidad futura Ordinal
+</figcaption>
+<div aria-describedby="tbl-1-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">&nbsp;</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Maternidad potencial (Ordinal)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Predictors</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 30</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.27 <sup>***</sup><br>
+(0.08)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad : 40</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.75 <sup>***</sup><br>
+(0.08)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 45</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">1.57 <sup>***</sup><br>
+(0.09)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Married</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.52 <sup>***</sup><br>
+(0.05)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Profesional</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.22 <sup>***</sup><br>
+(0.05)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Negra</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.81 <sup>***</sup><br>
+(0.10)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Raza: Otro</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">1.18 <sup>**</sup><br>
+(0.44)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Resp Eth: 3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.96 <sup>***</sup><br>
+(0.23)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Perfil 4</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.23 <sup>*</sup><br>
+(0.09)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">Observations</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">4704</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">R<sup>2</sup> Nagelkerke</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.154</td>
+</tr>
+<tr class="even">
+<td colspan="2" style="text-align: right; font-style: italic; border-top: double black;">* p&lt;0.05&nbsp;&nbsp;&nbsp;** p&lt;0.01&nbsp;&nbsp;&nbsp;*** p&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>En lo que respecta a las características del perfil evaluado, los resultados sugieren que el rango de edad es el predictor con mayor fuerza explicativa. Se observa que el perfil de 30 años presenta una predisposición significativamente mayor a ser percibido como madre en el corto plazo en comparación con el grupo de referencia de 25 años (β=−0.27,p&lt;0.001). No obstante, el efecto se invierte en el resto de las categorias, y aumenta drásticamente al alcanzar los 40 años (β=0.74,p&lt;0.001) y los 45 años (β=1.57,p&lt;0.001), donde la probabilidad de que los encuestados proyecten la maternidad hacia el umbral de los diez años o la categoría “Nunca” aumenta de forma exponencial. (revisar la ordinalidad).</p>
+<p>Asimismo, el estatus civil y la ocupación profesional emergen como elementos que tambien moldean la expectativas. Estar casada ejerce un efecto de aceleración en la percepción de los respondentes (β=−0.52,p&lt;0.001), reduciendo la probabilidad de que el perfil sea ubicado en categorías de postergación. En contraste, poseer una ocupación de nivel profesional se asocia con una percepción de retraso de la maternidad (β=0.22,p&lt;0.001), lo que podría sugerir la persistencia de estereotipos que vinculan el desarrollo de carreras calificadas con la demora de la vida familiar.</p>
+<p>Por otro lado, el modelo revela que las características del respondente también condicionan el juicio sobre la maternidad. Se identificaron variaciones significativas según la identidad étnico-racial de quien contesta, destacando que ciertos grupos de respondentes tienden a proyectar calendarios de maternidad mucho más tempranos que otros, como es el caso de las categorías <code>resp_race2 (negra en esta codificacion)</code> y <code>resp_eth3(hispanic white / hispanic other)</code>. Sin embargo, factores como el género del respondente o su propia condición de padre o madre no evidencian influir en la evaluación de los perfiles.</p>
+<p>En conjunto, los hallazgos sugieren que la percepción social sobre cuándo una mujer tendrá hijos está fuertemente anclada en una lógica de “reloj biológico”, donde el matrimonio y la carrera profesional actúan como señales opuestas.</p>
+<div class="cell">
+<div id="tbl-2" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Maternidad Futura Multinomial
+</figcaption>
+<div aria-describedby="tbl-2-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table lightable-classic table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Maternidad multinomial</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+(1)
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-top: 2px solid black; border-bottom: 1px solid black;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 10 years or more</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 5–9 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 4 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 3 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 2 years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edad: 30</td>
+<td style="text-align: center;">-1.502***</td>
+<td style="text-align: center;">-0.708***</td>
+<td style="text-align: center;">-0.307</td>
+<td style="text-align: center;">-0.259</td>
+<td style="text-align: center;">0.054</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.365)</td>
+<td style="text-align: center;">(0.206)</td>
+<td style="text-align: center;">(0.206)</td>
+<td style="text-align: center;">(0.199)</td>
+<td style="text-align: center;">(0.196)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 35</td>
+<td style="text-align: center;">-2.383***</td>
+<td style="text-align: center;">-2.234***</td>
+<td style="text-align: center;">-1.587***</td>
+<td style="text-align: center;">-1.536***</td>
+<td style="text-align: center;">-1.137***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.325)</td>
+<td style="text-align: center;">(0.192)</td>
+<td style="text-align: center;">(0.185)</td>
+<td style="text-align: center;">(0.176)</td>
+<td style="text-align: center;">(0.172)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad:45</td>
+<td style="text-align: center;">-3.065***</td>
+<td style="text-align: center;">-3.050***</td>
+<td style="text-align: center;">-2.533***</td>
+<td style="text-align: center;">-2.392***</td>
+<td style="text-align: center;">-1.900***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.333)</td>
+<td style="text-align: center;">(0.195)</td>
+<td style="text-align: center;">(0.189)</td>
+<td style="text-align: center;">(0.176)</td>
+<td style="text-align: center;">(0.169)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 45</td>
+<td style="text-align: center;">-3.342***</td>
+<td style="text-align: center;">-3.934***</td>
+<td style="text-align: center;">-3.261***</td>
+<td style="text-align: center;">-3.062***</td>
+<td style="text-align: center;">-2.737***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.327)</td>
+<td style="text-align: center;">(0.218)</td>
+<td style="text-align: center;">(0.201)</td>
+<td style="text-align: center;">(0.183)</td>
+<td style="text-align: center;">(0.176)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Married</td>
+<td style="text-align: center;">-0.952***</td>
+<td style="text-align: center;">-0.800***</td>
+<td style="text-align: center;">-0.288**</td>
+<td style="text-align: center;">0.187*</td>
+<td style="text-align: center;">0.587***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.229)</td>
+<td style="text-align: center;">(0.115)</td>
+<td style="text-align: center;">(0.104)</td>
+<td style="text-align: center;">(0.095)</td>
+<td style="text-align: center;">(0.089)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Profesional</td>
+<td style="text-align: center;">0.353+</td>
+<td style="text-align: center;">0.270*</td>
+<td style="text-align: center;">-0.171</td>
+<td style="text-align: center;">-0.053</td>
+<td style="text-align: center;">-0.276**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.209)</td>
+<td style="text-align: center;">(0.110)</td>
+<td style="text-align: center;">(0.105)</td>
+<td style="text-align: center;">(0.095)</td>
+<td style="text-align: center;">(0.089)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 2</td>
+<td style="text-align: center;">0.899*</td>
+<td style="text-align: center;">0.248</td>
+<td style="text-align: center;">0.204</td>
+<td style="text-align: center;">0.170</td>
+<td style="text-align: center;">0.136</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.408)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.179)</td>
+<td style="text-align: center;">(0.160)</td>
+<td style="text-align: center;">(0.149)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 3</td>
+<td style="text-align: center;">0.913*</td>
+<td style="text-align: center;">0.564**</td>
+<td style="text-align: center;">0.363*</td>
+<td style="text-align: center;">0.235</td>
+<td style="text-align: center;">0.325*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.413)</td>
+<td style="text-align: center;">(0.190)</td>
+<td style="text-align: center;">(0.181)</td>
+<td style="text-align: center;">(0.163)</td>
+<td style="text-align: center;">(0.150)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pefil 5</td>
+<td style="text-align: center;">1.126**</td>
+<td style="text-align: center;">0.730***</td>
+<td style="text-align: center;">0.458*</td>
+<td style="text-align: center;">0.447**</td>
+<td style="text-align: center;">0.483**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.412)</td>
+<td style="text-align: center;">(0.191)</td>
+<td style="text-align: center;">(0.183)</td>
+<td style="text-align: center;">(0.163)</td>
+<td style="text-align: center;">(0.151)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Mujer</td>
+<td style="text-align: center;">-0.865***</td>
+<td style="text-align: center;">-0.372**</td>
+<td style="text-align: center;">-0.729***</td>
+<td style="text-align: center;">-0.343***</td>
+<td style="text-align: center;">-0.180+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.233)</td>
+<td style="text-align: center;">(0.121)</td>
+<td style="text-align: center;">(0.115)</td>
+<td style="text-align: center;">(0.104)</td>
+<td style="text-align: center;">(0.096)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Negro</td>
+<td style="text-align: center;">0.352</td>
+<td style="text-align: center;">0.754**</td>
+<td style="text-align: center;">0.972***</td>
+<td style="text-align: center;">1.072***</td>
+<td style="text-align: center;">1.405***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.461)</td>
+<td style="text-align: center;">(0.239)</td>
+<td style="text-align: center;">(0.208)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.179)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Asiatico</td>
+<td style="text-align: center;">0.899</td>
+<td style="text-align: center;">-0.543</td>
+<td style="text-align: center;">-0.489</td>
+<td style="text-align: center;">0.192</td>
+<td style="text-align: center;">0.091</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.114)</td>
+<td style="text-align: center;">(0.833)</td>
+<td style="text-align: center;">(0.819)</td>
+<td style="text-align: center;">(0.564)</td>
+<td style="text-align: center;">(0.509)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Padre</td>
+<td style="text-align: center;">-0.300</td>
+<td style="text-align: center;">-0.520***</td>
+<td style="text-align: center;">-0.196+</td>
+<td style="text-align: center;">-0.081</td>
+<td style="text-align: center;">-0.077</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.229)</td>
+<td style="text-align: center;">(0.121)</td>
+<td style="text-align: center;">(0.114)</td>
+<td style="text-align: center;">(0.104)</td>
+<td style="text-align: center;">(0.096)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: race7</td>
+<td style="text-align: center;">-2.199</td>
+<td style="text-align: center;">-1.015</td>
+<td style="text-align: center;">-0.556</td>
+<td style="text-align: center;">-1.363+</td>
+<td style="text-align: center;">-1.442*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(6.329)</td>
+<td style="text-align: center;">(0.998)</td>
+<td style="text-align: center;">(0.803)</td>
+<td style="text-align: center;">(0.814)</td>
+<td style="text-align: center;">(0.678)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: eth3</td>
+<td style="text-align: center;">-4.184</td>
+<td style="text-align: center;">-0.835</td>
+<td style="text-align: center;">-0.230</td>
+<td style="text-align: center;">0.382</td>
+<td style="text-align: center;">0.949**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(5.348)</td>
+<td style="text-align: center;">(0.625)</td>
+<td style="text-align: center;">(0.494)</td>
+<td style="text-align: center;">(0.420)</td>
+<td style="text-align: center;">(0.367)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Ref: Nunca</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0;"><sup></sup> Note: Standard errors in parentheses. Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El análisis de los factores que influyen en la percepción del tiempo de maternidad se profundizó mediante la estimación de un modelo logístico multinomial, tomando la categoría “Nunca” como nivel de referencia de la variable dependiente. A diferencia del modelo ordinal, este abordaje permite observar cómo cada variable predictora afecta la probabilidad relativa de situar a un perfil en una ventana temporal específica (2, 3, 4, 5-9 o 10 años) frente a la opción de no tener hijos definitivamente. Esto serviría para identificar de manera mas minuciosa las variaciones en las expectativas sociales, confirmando que las comparaciones no son uniformes a lo largo de la escala temporal.</p>
+<p>En cuanto a las características del perfil evaluado, el estatus civil y la edad biológica mantienen una influencia preponderante y significativa. Para las mujeres casadas, se observa un incremento notable en la probabilidad de ser ubicadas en la categoría de maternidad más próxima frente a la categoría de referenmicia “Nunca” (β=0.58,p&lt;0.001), mienentras que disminuye sustantivamente la probabilidad de ser situadas en la ventana de 10 años (β=−0.95,p&lt;0.001). Por su parte, el efecto de la edad revela una frontera biológica clara en la percepción de los evaluadores; para los perfiles de 40 y 45 años, las probabilidades de pertenecer a cualquier categoría de maternidad activa frente a “Nunca” son muy bajas, con coeficientes negativos notablemente menores . (p=0.000). En contraste, el estatus profesional actúa como un factor de postergación moderado pero constante: ser profesional aumenta la probabilidad de que se proyecte la maternidad a un plazo de 5 a 9 años frente a “Nunca” (β=0.27,p=0.014), pero reduce significativamente la probabilidad de que se perciba como un evento inminente en los próximos 2 años (β=−0.27,p=0.001).</p>
+<p>Respecto a las características sociodemográficas de los respondentes, el modelo multinomial sugiere sesgos vinculados a la identidad étnico racial. Los evaluadores identificados con la categoría <code>resp_race2(negro)</code> muestran tendencia a preferir categorías de maternidad activa (especialmente el plazo de 2 años) sobre la opción “Nunca” (β=1.40,p&lt;0.001). De igual manera, los respondentes de la categoría de etnia <code>resp_eth3(hispanic white / hispanic other)</code> presentan una probabilidad significativamente mayor de proyectar una maternidad inmediata en lugar de una ausencia de descendencia (β=0.94,p=0.009).</p>
+<p>Finalmente, el análisis de los perfiles específicos del experimento (<code>profile</code>) muestra que hay respuestas diferenciadas que el modelo ordinal no lograba capturar con total precisión. Por ejemplo, el <code>profile4</code> presenta una significancia estadística robusta en todas las categorías de tiempo frente a “Nunca”, indicando que este perfil posee atributos que lo alejan consistentemente de la percepción de renuncia a la maternidad o infertilidad.</p>
+<p>Comentario: La versión ordinal del modelo parece vulnerar el supuesto de ordinalidad de la variable dependiente. Si bien es razonable interpretar que la categoría <em>“nunca”</em> representa un horizonte temporal más lejano que <em>“10 años o más”</em>, esta jerarquía se vuelve ambigua al momento de interpretar los coeficientes en edades más avanzadas. En particular, para mujeres de 45 años, un coeficiente elevado podría interpretarse como una mayor cercanía tanto a la postergación prolongada (<em>“10 años o más”</em>) como a la renuncia definitiva (<em>“nunca”</em>), dos categorías que no son sustantivamente equivalentes en este tramo etario. En este contexto, resulta conceptualmente más coherente, para los tramos de edad mas avanzada, pensar la decisión en términos de una dicotomía entre el horizonte reproductivo más próximo posible (<em>“en los próximos dos años”</em>) y no tener hijos (<em>“nunca”</em>).</p>
+<p>Resulta pertinente estimar un modelo alternativo que excluya la categoría <em>“nunca”</em> y considere únicamente las restantes categorías temporales. Esta especificación permite evaluar la robustez de los resultados y ofrece una interpretación paralela del modelo.</p>
+<div class="cell">
+<div id="tbl-3" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Maternidad futura Ordinal (excluye nunca)
+</figcaption>
+<div aria-describedby="tbl-3-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">&nbsp;</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Maternidad potencial (Ordinal, excluyendo Nunca)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Predictors</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 30</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.53 <sup>***</sup><br>
+(0.09)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 35</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.68 <sup>***</sup><br>
+(0.09)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 40</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.73 <sup>***</sup><br>
+(0.10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 45</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.67 <sup>***</sup><br>
+(0.11)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Married</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.92 <sup>***</sup><br>
+(0.06)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Profesional</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.31 <sup>***</sup><br>
+(0.06)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Mujer</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.28 <sup>***</sup><br>
+(0.07)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Negro</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.44 <sup>***</sup><br>
+(0.11)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Etnia 3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.30 <sup>***</sup><br>
+(0.27)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Padre</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.26 <sup>***</sup><br>
+(0.07)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">Observations</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">3397</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">R<sup>2</sup> Nagelkerke</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.114</td>
+</tr>
+<tr class="odd">
+<td colspan="2" style="text-align: right; font-style: italic; border-top: double black;">* p&lt;0.05&nbsp;&nbsp;&nbsp;** p&lt;0.01&nbsp;&nbsp;&nbsp;*** p&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Este nuevo análisis emplea un modelo logit ordinal sobre una muestra restringida que excluye la categoría “<em>Nunca</em>” (por lo tanto excluye tambien las observaciones que categorizaron al perfil como nunca), lo que permite observar categorización de la maternidad únicamente entre quienes si son percibidos como futuros padres.</p>
+<p>En cuanto a las características del perfil, los resultados revelan un cambio fundamental en la lógica de la edad biológica cuando se elimina la opción de no tener hijos. A diferencia del modelo general, donde la edad avanzada predecía la categoría “<em>Nunca, o 10 años o mas</em>”, en este modelo todas las categorías de edad presentan coeficientes negativos y altamente significativos (p&lt;0.001). Esto sugiere que, una vez que el encuestado asume que la mujer efectivamente tendrá hijos, aparece un fenomeno que podria denominarse como “de urgencia” que aumenta con la edad: los perfiles de mayor edad son vistos como sujetos que se enfrentan al “ahora o nunca”. El efecto es particularmente intenso en las edades de 35 y 40 años (β=−0.67 y β=−0.73 respectivamente), lo que refuerza la idea de una ventana de oportunidad que se estrecha.</p>
+<p>El impacto del estatus civil y profesional se mantienen como un pilar del modelo. Estar casada constituye el predictor más fuerte del modelo (β=−0.91,p&lt;0.001). Por su parte, la ocupación profesional continúa operando como un factor de retraso (β=0.31,p&lt;0.001).</p>
+<p>Respecto a las características del respondente, el modelo revela matices que no eran tan evidentes en el análisis previo. El género del respondente resulta significativo, indicando que ciertos grupos perciben una mayor urgencia en los perfiles evaluados en comparación con la referencia. Asimismo, la condición de ser padre o madre del respondente (<code>resp_parent2</code>) adquiere aquí una significancia estadística clara (β=−0.25,p&lt;0.001), demostrando que quienes ya tienen hijos tienden a proyectar calendarios de maternidad más próximos para los perfiles analizados.</p>
+<p>Al comparar ambos modelos ordinales, el principal cambio se encuentra en la variable edad. En el primer modelo, la edad avanzada (40 y 45 años) presentaba coeficientes positivos sustanciales, actuando determinantes de desplazamiento hacia la categoría “Nunca”. Sin embargo, al excluir dicha categoría, los coeficientes se vuelven negativos y significativos, sugieriendo la “urgencia”.</p>
+<p>En cuanto a las características del respondente; en el primer modelo ordinal las variables como el genero o el ser padre tenian una relevancia marginal (revisar significancia). Mientras que en este modelo, las variables adquieren evidencia a favor de su efecto.</p>
+<div class="cell">
+<div id="tbl-4" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Maternidad futura Ordinal (excluye nunca y controla por parent)
+</figcaption>
+<div aria-describedby="tbl-4-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">&nbsp;</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Maternidad potencial (Ordinal, excluyendo Nunca y controlando por Parent)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Predictors</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 30</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.29 <sup>**</sup><br>
+(0.09)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 35</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.36 <sup>***</sup><br>
+(0.09)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 40</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.37 <sup>***</sup><br>
+(0.10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 45</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.29 <sup>*</sup><br>
+(0.12)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Married</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.54 <sup>***</sup><br>
+(0.07)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Profesional</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.16 <sup>*</sup><br>
+(0.07)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Madre</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.52 <sup>***</sup><br>
+(0.07)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Mujer</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.38 <sup>***</sup><br>
+(0.07)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Negro</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.48 <sup>***</sup><br>
+(0.11)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Etnia 2</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.27 <sup>*</sup><br>
+(0.12)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Etnia 3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.35 <sup>***</sup><br>
+(0.28)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Padre</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.15 <sup>*</sup><br>
+(0.07)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">Observations</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">3397</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">R<sup>2</sup> Nagelkerke</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.234</td>
+</tr>
+<tr class="odd">
+<td colspan="2" style="text-align: right; font-style: italic; border-top: double black;">* p&lt;0.05&nbsp;&nbsp;&nbsp;** p&lt;0.01&nbsp;&nbsp;&nbsp;*** p&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Por otra parte, al ingresar al segundo modelo ordinal la variable parent (del perfil evaluado), se observa un cambio en la jerarquia de los predictores. Pareciera que la variable de maternidad previa absorbe parte del efecto que anteriormente se atribuia exclusivamente a la edad y el matrimonio. (Revisar estos modelos)</p>
+<p>La variable Parent se posiciona como el coeficiente mas fuerte del modelo (beta = -1.52, p&lt; 0.001), lo que indica que el hecho de tener hijos previos acelera la expectativa de un nuevo nacimiento en comparacion con los perfiles catalogados como sin hijos.</p>
+<p>Otro efecto de la inclusion de la variable, es la atenuacion a la vez de los coeficientes de las variables edad y estado civil. (podria ser que edad y estado civil hayan estado siendo como proxy de parent…?). Especificamente, el impacto del matrimonio se reduce de forma notable al controlar por la percepción de la existencia de hijos. Del mismo modo, aunque la edad avanzada sigue asociendose con mayor inmediatez, su magnitud se modera.</p>
+<p>A pesar de la redistribucion de lo pesos en las magnitudes, el modelo exhibe robustez en cuanto a mantener la direccion de los coeficientes y mantener significancias.</p>
+<div class="cell">
+<div id="tbl-5" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Maternidad futura Nominal (controlando por parent)
+</figcaption>
+<div aria-describedby="tbl-5-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table lightable-classic table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Maternidad multinomial 2</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+(1)
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-top: 2px solid black; border-bottom: 1px solid black;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 10 years or more</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 5–9 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 4 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 3 years</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">Next 2 years</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edad: 30</td>
+<td style="text-align: center;">-1.187**</td>
+<td style="text-align: center;">-0.429*</td>
+<td style="text-align: center;">-0.141</td>
+<td style="text-align: center;">-0.241</td>
+<td style="text-align: center;">-0.026</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.367)</td>
+<td style="text-align: center;">(0.211)</td>
+<td style="text-align: center;">(0.208)</td>
+<td style="text-align: center;">(0.200)</td>
+<td style="text-align: center;">(0.198)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 35</td>
+<td style="text-align: center;">-2.006***</td>
+<td style="text-align: center;">-1.893***</td>
+<td style="text-align: center;">-1.383***</td>
+<td style="text-align: center;">-1.513***</td>
+<td style="text-align: center;">-1.236***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.330)</td>
+<td style="text-align: center;">(0.197)</td>
+<td style="text-align: center;">(0.188)</td>
+<td style="text-align: center;">(0.177)</td>
+<td style="text-align: center;">(0.174)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad:45</td>
+<td style="text-align: center;">-2.616***</td>
+<td style="text-align: center;">-2.625***</td>
+<td style="text-align: center;">-2.283***</td>
+<td style="text-align: center;">-2.360***</td>
+<td style="text-align: center;">-2.018***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.339)</td>
+<td style="text-align: center;">(0.200)</td>
+<td style="text-align: center;">(0.192)</td>
+<td style="text-align: center;">(0.178)</td>
+<td style="text-align: center;">(0.171)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 45</td>
+<td style="text-align: center;">-2.786***</td>
+<td style="text-align: center;">-3.420***</td>
+<td style="text-align: center;">-2.973***</td>
+<td style="text-align: center;">-3.029***</td>
+<td style="text-align: center;">-2.864***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.335)</td>
+<td style="text-align: center;">(0.224)</td>
+<td style="text-align: center;">(0.204)</td>
+<td style="text-align: center;">(0.185)</td>
+<td style="text-align: center;">(0.179)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Married</td>
+<td style="text-align: center;">-0.452+</td>
+<td style="text-align: center;">-0.335**</td>
+<td style="text-align: center;">-0.011</td>
+<td style="text-align: center;">0.242*</td>
+<td style="text-align: center;">0.499***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.237)</td>
+<td style="text-align: center;">(0.122)</td>
+<td style="text-align: center;">(0.110)</td>
+<td style="text-align: center;">(0.099)</td>
+<td style="text-align: center;">(0.092)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Madre</td>
+<td style="text-align: center;">-2.157***</td>
+<td style="text-align: center;">-1.930***</td>
+<td style="text-align: center;">-1.026***</td>
+<td style="text-align: center;">-0.159</td>
+<td style="text-align: center;">0.462***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.291)</td>
+<td style="text-align: center;">(0.137)</td>
+<td style="text-align: center;">(0.116)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.107)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Profesional</td>
+<td style="text-align: center;">0.123</td>
+<td style="text-align: center;">0.029</td>
+<td style="text-align: center;">-0.303**</td>
+<td style="text-align: center;">-0.076</td>
+<td style="text-align: center;">-0.231*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.213)</td>
+<td style="text-align: center;">(0.115)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.096)</td>
+<td style="text-align: center;">(0.090)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 2</td>
+<td style="text-align: center;">0.748+</td>
+<td style="text-align: center;">0.137</td>
+<td style="text-align: center;">0.138</td>
+<td style="text-align: center;">0.149</td>
+<td style="text-align: center;">0.135</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.411)</td>
+<td style="text-align: center;">(0.199)</td>
+<td style="text-align: center;">(0.181)</td>
+<td style="text-align: center;">(0.160)</td>
+<td style="text-align: center;">(0.150)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 3</td>
+<td style="text-align: center;">0.858*</td>
+<td style="text-align: center;">0.509**</td>
+<td style="text-align: center;">0.340+</td>
+<td style="text-align: center;">0.246</td>
+<td style="text-align: center;">0.357*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.416)</td>
+<td style="text-align: center;">(0.197)</td>
+<td style="text-align: center;">(0.183)</td>
+<td style="text-align: center;">(0.163)</td>
+<td style="text-align: center;">(0.150)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pefil 5</td>
+<td style="text-align: center;">1.047*</td>
+<td style="text-align: center;">0.679***</td>
+<td style="text-align: center;">0.422*</td>
+<td style="text-align: center;">0.437**</td>
+<td style="text-align: center;">0.490**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.416)</td>
+<td style="text-align: center;">(0.196)</td>
+<td style="text-align: center;">(0.184)</td>
+<td style="text-align: center;">(0.163)</td>
+<td style="text-align: center;">(0.152)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Mujer</td>
+<td style="text-align: center;">-1.017***</td>
+<td style="text-align: center;">-0.535***</td>
+<td style="text-align: center;">-0.820***</td>
+<td style="text-align: center;">-0.352***</td>
+<td style="text-align: center;">-0.138</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.236)</td>
+<td style="text-align: center;">(0.125)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.104)</td>
+<td style="text-align: center;">(0.097)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Negro</td>
+<td style="text-align: center;">0.340</td>
+<td style="text-align: center;">0.726**</td>
+<td style="text-align: center;">0.955***</td>
+<td style="text-align: center;">1.076***</td>
+<td style="text-align: center;">1.419***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.469)</td>
+<td style="text-align: center;">(0.246)</td>
+<td style="text-align: center;">(0.211)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.180)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Asiatico</td>
+<td style="text-align: center;">1.092</td>
+<td style="text-align: center;">-0.298</td>
+<td style="text-align: center;">-0.424</td>
+<td style="text-align: center;">0.199</td>
+<td style="text-align: center;">0.106</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.146)</td>
+<td style="text-align: center;">(0.850)</td>
+<td style="text-align: center;">(0.828)</td>
+<td style="text-align: center;">(0.566)</td>
+<td style="text-align: center;">(0.509)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Padre</td>
+<td style="text-align: center;">-0.215</td>
+<td style="text-align: center;">-0.438***</td>
+<td style="text-align: center;">-0.149</td>
+<td style="text-align: center;">-0.072</td>
+<td style="text-align: center;">-0.095</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.232)</td>
+<td style="text-align: center;">(0.125)</td>
+<td style="text-align: center;">(0.115)</td>
+<td style="text-align: center;">(0.104)</td>
+<td style="text-align: center;">(0.096)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: race7</td>
+<td style="text-align: center;">-1.831</td>
+<td style="text-align: center;">-0.782</td>
+<td style="text-align: center;">-0.439</td>
+<td style="text-align: center;">-1.383+</td>
+<td style="text-align: center;">-1.513*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(5.889)</td>
+<td style="text-align: center;">(1.034)</td>
+<td style="text-align: center;">(0.808)</td>
+<td style="text-align: center;">(0.820)</td>
+<td style="text-align: center;">(0.689)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: eth3</td>
+<td style="text-align: center;">-4.014</td>
+<td style="text-align: center;">-1.045</td>
+<td style="text-align: center;">-0.340</td>
+<td style="text-align: center;">0.359</td>
+<td style="text-align: center;">0.975**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(4.353)</td>
+<td style="text-align: center;">(0.639)</td>
+<td style="text-align: center;">(0.502)</td>
+<td style="text-align: center;">(0.421)</td>
+<td style="text-align: center;">(0.367)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Ref: Nunca</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0;"><sup></sup> Note: Standard errors in parentheses. Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Al incluir la variable Parent al modelo multinomial, se reconfiguran las probabilidades temporales. En el primer modelo, el matrimonio era el principal motor de la inmediatez (próximos 2 años). Sin embargo, al añadir la maternidad, vemos que esta variable “absorbe” parte de ese efecto y se convierte en el predictor más fuerte de los extremos. Específicamente, <code>parentMother</code> actúa con una lógica de exclusión para el largo plazo (coeficientes muy negativos para 5 y 10 años) y una lógica de aceleración para el corto plazo (coeficiente positivo y significativo para los próximos 2 años). Esto significa que la percepción de la presencia de un hijo previo “elimina” en la mente del evaluador la posibilidad de una espera larga; o el siguiente hijo llega pronto, o no llegará nunca.</p>
+<p><em>comentario: La consistencia de los resultados a través de los tres modelos confirma que el matrimonio y la ocupación profesional son los predictores más robustos del calendario reproductivo percibido, manteniendo niveles de significancia (</em>p&lt;0.001<em>) y direcciones de efecto constantes en todas las especificaciones: el matrimonio actúa invariablemente como un acelerador de la maternidad, mientras que el estatus profesional opera de forma persistente como un factor de postergación.</em></p>
+<p><em>edad se mantiene como una variable relevante en todos los análisis, independientemente de si se evalúa madre vs no madre o la postergacion.</em></p>
+<hr>
+<div class="cell">
+<div id="tbl-6" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;6: Maternidad futura (dicotomica)
+</figcaption>
+<div aria-describedby="tbl-6-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 50%">
+<col style="width: 50%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">&nbsp;</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Hijos futuros (Binaria)</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Predictors</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 35</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.48 <sup>***</sup><br>
+(0.16)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 40</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-2.29 <sup>***</sup><br>
+(0.15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Edad: 45</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-3.03 <sup>***</sup><br>
+(0.15)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Married</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.21 <sup>**</sup><br>
+(0.08)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Profesional</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.16 <sup>*</sup><br>
+(0.08)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Madre</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.46 <sup>***</sup><br>
+(0.09)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Mujer</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.40 <sup>***</sup><br>
+(0.08)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Negro</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">1.16 <sup>***</sup><br>
+(0.17)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Evaluador: Raza 7</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.26 <sup>*</sup><br>
+(0.57)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Perfil 3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.35 <sup>**</sup><br>
+(0.13)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Perfil 4</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.50 <sup>***</sup><br>
+(0.13)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">Perfil 6</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.44 <sup>***</sup><br>
+(0.13)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">Observations</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">4704</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">R<sup>2</sup> Tjur</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.236</td>
+</tr>
+<tr class="odd">
+<td colspan="2" style="text-align: right; font-style: italic; border-top: double black;">* p&lt;0.05&nbsp;&nbsp;&nbsp;** p&lt;0.01&nbsp;&nbsp;&nbsp;*** p&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Este modelo logístico binario identifica que la edad y la perepción de paridad previa actúan como los determinantes fundamentales de la “frontera” reproductiva. Los coeficientes de edad muestran un colapso en la probabilidad percibida que inicia significativamente a los 35 años y se intensifica drásticamente a los 40 (β=−2.28) y 45 años (β=−3.03, p&lt;0.001), lo que confirma que el reloj biológico es un criterio primario para descartar la maternidad futura. A esto se suma que el hecho de ser percibida como madre (<code>parentMother</code>) reduce significativamente la expectativa de tener más hijos en el futuro (β=−0.46), revelando una norma social donde la paridad existente se interpreta como una señal de completitud familiar que disminuye la probabilidad de nuevos hijos. (?</p>
+<p>En contraste con los modelos de tiempo futuro, donde el matrimonio y la profesión eran los motores principales, en este análisis de ocurrencia pierden protagonismo relativo. Aunque el matrimonio mantiene un efecto positivo (β=0.21,p=0.007) y la profesión uno negativo (β=−0.15,p=0.041), sus magnitudes son marginales frente al peso de la edad, sugiriendo que estos factores regulan el “cuándo” pero tienen poca fuerza para alterar el “si”. La raza del perfil sigue sin evidenciar efecto (p&gt;0.5), hasta el momento es transversal en el analisis; la etnia no influye en la percepción de capacidad o intención reproductiva Finalmente, la fuerte significancia de las variables del respondente indica que la proyección de la fecundidad ajena tiene parte de juicio subjetivo condicionado por género y raza del evaluador.</p>
+<hr>
+<div class="cell">
+<div id="tbl-7" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;7: Cruces: Parent y risk
+</figcaption>
+<div aria-describedby="tbl-7-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table lightable-classic table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Cruces Multinomial</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+(1)
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-top: 2px solid black; border-bottom: 1px solid black;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_high_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_low_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_high_risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edad: 30</td>
+<td style="text-align: center;">0.348*</td>
+<td style="text-align: center;">0.415**</td>
+<td style="text-align: center;">1.316***</td>
+<td style="text-align: center;">1.152***</td>
+<td style="text-align: center;">1.100***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.170)</td>
+<td style="text-align: center;">(0.151)</td>
+<td style="text-align: center;">(0.219)</td>
+<td style="text-align: center;">(0.221)</td>
+<td style="text-align: center;">(0.140)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 35</td>
+<td style="text-align: center;">0.053</td>
+<td style="text-align: center;">0.088</td>
+<td style="text-align: center;">2.073***</td>
+<td style="text-align: center;">1.017***</td>
+<td style="text-align: center;">0.990***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.176)</td>
+<td style="text-align: center;">(0.154)</td>
+<td style="text-align: center;">(0.200)</td>
+<td style="text-align: center;">(0.222)</td>
+<td style="text-align: center;">(0.137)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad:45</td>
+<td style="text-align: center;">-0.562**</td>
+<td style="text-align: center;">-0.292+</td>
+<td style="text-align: center;">2.603***</td>
+<td style="text-align: center;">0.772***</td>
+<td style="text-align: center;">0.742***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.199)</td>
+<td style="text-align: center;">(0.162)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.229)</td>
+<td style="text-align: center;">(0.139)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 45</td>
+<td style="text-align: center;">-0.684**</td>
+<td style="text-align: center;">-0.631***</td>
+<td style="text-align: center;">3.088***</td>
+<td style="text-align: center;">0.345</td>
+<td style="text-align: center;">0.439**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.217)</td>
+<td style="text-align: center;">(0.186)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.149)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Married</td>
+<td style="text-align: center;">0.434**</td>
+<td style="text-align: center;">0.752***</td>
+<td style="text-align: center;">1.555***</td>
+<td style="text-align: center;">1.341***</td>
+<td style="text-align: center;">1.870***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.132)</td>
+<td style="text-align: center;">(0.113)</td>
+<td style="text-align: center;">(0.105)</td>
+<td style="text-align: center;">(0.148)</td>
+<td style="text-align: center;">(0.097)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Profesional</td>
+<td style="text-align: center;">-0.466***</td>
+<td style="text-align: center;">-0.397***</td>
+<td style="text-align: center;">-0.812***</td>
+<td style="text-align: center;">-0.964***</td>
+<td style="text-align: center;">-0.837***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.124)</td>
+<td style="text-align: center;">(0.107)</td>
+<td style="text-align: center;">(0.100)</td>
+<td style="text-align: center;">(0.150)</td>
+<td style="text-align: center;">(0.092)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 2</td>
+<td style="text-align: center;">-0.080</td>
+<td style="text-align: center;">-0.145</td>
+<td style="text-align: center;">-0.488**</td>
+<td style="text-align: center;">-0.299</td>
+<td style="text-align: center;">-0.280+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.226)</td>
+<td style="text-align: center;">(0.184)</td>
+<td style="text-align: center;">(0.169)</td>
+<td style="text-align: center;">(0.242)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 3</td>
+<td style="text-align: center;">-0.012</td>
+<td style="text-align: center;">-0.171</td>
+<td style="text-align: center;">-0.466**</td>
+<td style="text-align: center;">-0.224</td>
+<td style="text-align: center;">-0.186</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.186)</td>
+<td style="text-align: center;">(0.170)</td>
+<td style="text-align: center;">(0.243)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pefil 5</td>
+<td style="text-align: center;">0.162</td>
+<td style="text-align: center;">-0.225</td>
+<td style="text-align: center;">-0.530**</td>
+<td style="text-align: center;">-0.537*</td>
+<td style="text-align: center;">-0.065</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.221)</td>
+<td style="text-align: center;">(0.188)</td>
+<td style="text-align: center;">(0.172)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.158)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Mujer</td>
+<td style="text-align: center;">-0.416**</td>
+<td style="text-align: center;">0.127</td>
+<td style="text-align: center;">-0.161</td>
+<td style="text-align: center;">-0.925***</td>
+<td style="text-align: center;">-0.291**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.135)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.107)</td>
+<td style="text-align: center;">(0.164)</td>
+<td style="text-align: center;">(0.099)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Negro</td>
+<td style="text-align: center;">0.734**</td>
+<td style="text-align: center;">1.034***</td>
+<td style="text-align: center;">-0.032</td>
+<td style="text-align: center;">0.579*</td>
+<td style="text-align: center;">0.942***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.244)</td>
+<td style="text-align: center;">(0.211)</td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.268)</td>
+<td style="text-align: center;">(0.192)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Asiatico</td>
+<td style="text-align: center;">-6.561</td>
+<td style="text-align: center;">-0.371</td>
+<td style="text-align: center;">-0.393</td>
+<td style="text-align: center;">0.302</td>
+<td style="text-align: center;">0.138</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(18.503)</td>
+<td style="text-align: center;">(0.722)</td>
+<td style="text-align: center;">(0.620)</td>
+<td style="text-align: center;">(0.847)</td>
+<td style="text-align: center;">(0.523)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Padre</td>
+<td style="text-align: center;">0.011</td>
+<td style="text-align: center;">0.279*</td>
+<td style="text-align: center;">0.406***</td>
+<td style="text-align: center;">0.489**</td>
+<td style="text-align: center;">0.342***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.136)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.160)</td>
+<td style="text-align: center;">(0.099)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: race7</td>
+<td style="text-align: center;">-0.710</td>
+<td style="text-align: center;">-1.585</td>
+<td style="text-align: center;">0.108</td>
+<td style="text-align: center;">0.406</td>
+<td style="text-align: center;">-0.997</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.092)</td>
+<td style="text-align: center;">(1.181)</td>
+<td style="text-align: center;">(0.739)</td>
+<td style="text-align: center;">(1.024)</td>
+<td style="text-align: center;">(0.736)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: eth3</td>
+<td style="text-align: center;">0.635</td>
+<td style="text-align: center;">1.577**</td>
+<td style="text-align: center;">0.304</td>
+<td style="text-align: center;">-0.140</td>
+<td style="text-align: center;">1.116*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.658)</td>
+<td style="text-align: center;">(0.488)</td>
+<td style="text-align: center;">(0.516)</td>
+<td style="text-align: center;">(0.672)</td>
+<td style="text-align: center;">(0.440)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Ref: childless_low_risk</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0;"><sup></sup> Note: Standard errors in parentheses. Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El modelo de regresión logística multinomial analizado utiliza a las mujeres catalogadas como sin hijos y de bajo riesgo (<code>childless_low_risk</code>) como categoría de referencia.</p>
+<p>El matrimonio es el predictor más fuerte de alta intensidad reproductiva. Para las mujeres sin hijos, estar casada aumenta la probabilidad de ser vista con alto riesgo de maternidad futura (β=0.75,p&lt;0.001). Sin embargo, este efecto es sustancialmente mayor para quienes ya son madres (β=1.86,p&lt;0.001). Esto indica que el matrimonio no solo señaliza un proximo inicio de familia, sino que actúa como un “acelerador” de la maternidad para quienes ya iniciaron su vida reproductiva.</p>
+<p>La edad avanzada tiene efectos divergentes según la paridad. En mujeres sin hijos, llegar a los 40 años reduce significativamente la probabilidad de ser categorizada con riesgo medio (β=−0.56,p&lt;0.01) o alto (β=−0.29,p=0.07). En contraste, para las madres, la edad avanzada dispara la probabilidad de ser vistas como <code>mother_low_risk</code> (β=2.60 a los 40 años; β=3.08 a los 45 años, p&lt;0.001). La perpepcion no percibe a la mujer de 45 años simplemente como alguien cuya ventana reproductiva acabó, sino que ademas la asigna como madre.</p>
+<p>La ocupación profesional actúa como un fuerte desincentivo para la categorización de maternidad. Ser profesional reduce la probabilidad de ser vista como proxima madre en todos los niveles de riesgo, con coeficientes que oscilan entre β=−0.39 y β=−0.96 (p&lt;0.001). Este hallazgo valida la idea de que la prioridad profesional es incompatible con la prioridad de maternidad.</p>
+<p>En cuanto a la dimensión racial, las mujeres negras presentan una probabilidad significativamente mayor de ser categorizadas como madres de alto riesgo (β=0.31,p=0.004). Este sesgo se complementa con la perspectiva del evaluador: los respondentes negros tienden a percibir mayores niveles de riesgo en los perfiles de mujeres sin hijos (β=1.03,p&lt;0.001).</p>
+<div class="cell">
+<div id="tbl-8" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;8: Cruces con Interacción
+</figcaption>
+<div aria-describedby="tbl-8-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table lightable-classic table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Maternidad multinomial interacciones</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+(1)
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-top: 2px solid black; border-bottom: 1px solid black;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_high_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_low_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_high_risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Edad: 30</td>
+<td style="text-align: center;">0.335</td>
+<td style="text-align: center;">0.641**</td>
+<td style="text-align: center;">1.446***</td>
+<td style="text-align: center;">0.885**</td>
+<td style="text-align: center;">1.093***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.258)</td>
+<td style="text-align: center;">(0.237)</td>
+<td style="text-align: center;">(0.356)</td>
+<td style="text-align: center;">(0.337)</td>
+<td style="text-align: center;">(0.227)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 35</td>
+<td style="text-align: center;">-0.035</td>
+<td style="text-align: center;">0.137</td>
+<td style="text-align: center;">1.984***</td>
+<td style="text-align: center;">0.541</td>
+<td style="text-align: center;">0.888***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.267)</td>
+<td style="text-align: center;">(0.248)</td>
+<td style="text-align: center;">(0.330)</td>
+<td style="text-align: center;">(0.343)</td>
+<td style="text-align: center;">(0.225)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad:45</td>
+<td style="text-align: center;">-1.011***</td>
+<td style="text-align: center;">-0.454+</td>
+<td style="text-align: center;">2.238***</td>
+<td style="text-align: center;">-0.000</td>
+<td style="text-align: center;">0.408+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.307)</td>
+<td style="text-align: center;">(0.253)</td>
+<td style="text-align: center;">(0.315)</td>
+<td style="text-align: center;">(0.365)</td>
+<td style="text-align: center;">(0.223)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Edad: 45</td>
+<td style="text-align: center;">-0.815*</td>
+<td style="text-align: center;">-0.609*</td>
+<td style="text-align: center;">2.815***</td>
+<td style="text-align: center;">0.028</td>
+<td style="text-align: center;">0.350</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.326)</td>
+<td style="text-align: center;">(0.292)</td>
+<td style="text-align: center;">(0.316)</td>
+<td style="text-align: center;">(0.392)</td>
+<td style="text-align: center;">(0.241)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Married</td>
+<td style="text-align: center;">0.177</td>
+<td style="text-align: center;">0.843***</td>
+<td style="text-align: center;">1.161***</td>
+<td style="text-align: center;">0.792*</td>
+<td style="text-align: center;">1.666***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.226)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.336)</td>
+<td style="text-align: center;">(0.329)</td>
+<td style="text-align: center;">(0.192)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Profesional</td>
+<td style="text-align: center;">-0.533*</td>
+<td style="text-align: center;">-0.474*</td>
+<td style="text-align: center;">-0.688*</td>
+<td style="text-align: center;">-1.316***</td>
+<td style="text-align: center;">-0.869***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.217)</td>
+<td style="text-align: center;">(0.192)</td>
+<td style="text-align: center;">(0.338)</td>
+<td style="text-align: center;">(0.371)</td>
+<td style="text-align: center;">(0.189)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 2</td>
+<td style="text-align: center;">-0.090</td>
+<td style="text-align: center;">-0.143</td>
+<td style="text-align: center;">-0.485**</td>
+<td style="text-align: center;">-0.303</td>
+<td style="text-align: center;">-0.289+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.184)</td>
+<td style="text-align: center;">(0.169)</td>
+<td style="text-align: center;">(0.242)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Perfil 3</td>
+<td style="text-align: center;">-0.015</td>
+<td style="text-align: center;">-0.171</td>
+<td style="text-align: center;">-0.457**</td>
+<td style="text-align: center;">-0.228</td>
+<td style="text-align: center;">-0.187</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.187)</td>
+<td style="text-align: center;">(0.171)</td>
+<td style="text-align: center;">(0.244)</td>
+<td style="text-align: center;">(0.160)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Pefil 5</td>
+<td style="text-align: center;">0.167</td>
+<td style="text-align: center;">-0.221</td>
+<td style="text-align: center;">-0.521**</td>
+<td style="text-align: center;">-0.546*</td>
+<td style="text-align: center;">-0.056</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.222)</td>
+<td style="text-align: center;">(0.188)</td>
+<td style="text-align: center;">(0.172)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Mujer</td>
+<td style="text-align: center;">-0.416**</td>
+<td style="text-align: center;">0.130</td>
+<td style="text-align: center;">-0.161</td>
+<td style="text-align: center;">-0.927***</td>
+<td style="text-align: center;">-0.291**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.135)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.165)</td>
+<td style="text-align: center;">(0.099)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Negro</td>
+<td style="text-align: center;">0.736**</td>
+<td style="text-align: center;">1.035***</td>
+<td style="text-align: center;">-0.041</td>
+<td style="text-align: center;">0.588*</td>
+<td style="text-align: center;">0.945***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.244)</td>
+<td style="text-align: center;">(0.211)</td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.268)</td>
+<td style="text-align: center;">(0.192)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Asiatico</td>
+<td style="text-align: center;">-5.274</td>
+<td style="text-align: center;">-0.455</td>
+<td style="text-align: center;">-0.467</td>
+<td style="text-align: center;">0.250</td>
+<td style="text-align: center;">0.108</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(9.590)</td>
+<td style="text-align: center;">(0.726)</td>
+<td style="text-align: center;">(0.624)</td>
+<td style="text-align: center;">(0.854)</td>
+<td style="text-align: center;">(0.526)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: Padre</td>
+<td style="text-align: center;">0.011</td>
+<td style="text-align: center;">0.278*</td>
+<td style="text-align: center;">0.410***</td>
+<td style="text-align: center;">0.482**</td>
+<td style="text-align: center;">0.344***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.136)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.160)</td>
+<td style="text-align: center;">(0.100)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: race7</td>
+<td style="text-align: center;">-0.778</td>
+<td style="text-align: center;">-1.649</td>
+<td style="text-align: center;">0.064</td>
+<td style="text-align: center;">0.287</td>
+<td style="text-align: center;">-1.056</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.099)</td>
+<td style="text-align: center;">(1.181)</td>
+<td style="text-align: center;">(0.749)</td>
+<td style="text-align: center;">(1.025)</td>
+<td style="text-align: center;">(0.743)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Evaluador: eth3</td>
+<td style="text-align: center;">0.684</td>
+<td style="text-align: center;">1.592**</td>
+<td style="text-align: center;">0.327</td>
+<td style="text-align: center;">-0.070</td>
+<td style="text-align: center;">1.162**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.660)</td>
+<td style="text-align: center;">(0.489)</td>
+<td style="text-align: center;">(0.519)</td>
+<td style="text-align: center;">(0.672)</td>
+<td style="text-align: center;">(0.442)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">30 Años: Married</td>
+<td style="text-align: center;">0.049</td>
+<td style="text-align: center;">-0.495</td>
+<td style="text-align: center;">-0.218</td>
+<td style="text-align: center;">0.433</td>
+<td style="text-align: center;">0.099</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.363)</td>
+<td style="text-align: center;">(0.317)</td>
+<td style="text-align: center;">(0.446)</td>
+<td style="text-align: center;">(0.450)</td>
+<td style="text-align: center;">(0.291)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">35 Años: Married</td>
+<td style="text-align: center;">0.509</td>
+<td style="text-align: center;">-0.151</td>
+<td style="text-align: center;">0.534</td>
+<td style="text-align: center;">0.539</td>
+<td style="text-align: center;">0.381</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.376)</td>
+<td style="text-align: center;">(0.328)</td>
+<td style="text-align: center;">(0.414)</td>
+<td style="text-align: center;">(0.453)</td>
+<td style="text-align: center;">(0.291)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">45 Años: Married</td>
+<td style="text-align: center;">-0.175</td>
+<td style="text-align: center;">0.156</td>
+<td style="text-align: center;">0.307</td>
+<td style="text-align: center;">0.218</td>
+<td style="text-align: center;">-0.126</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.485)</td>
+<td style="text-align: center;">(0.383)</td>
+<td style="text-align: center;">(0.396)</td>
+<td style="text-align: center;">(0.523)</td>
+<td style="text-align: center;">(0.306)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">30 años: Profesional</td>
+<td style="text-align: center;">-0.016</td>
+<td style="text-align: center;">-0.049</td>
+<td style="text-align: center;">-0.130</td>
+<td style="text-align: center;">0.140</td>
+<td style="text-align: center;">-0.218</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.344)</td>
+<td style="text-align: center;">(0.304)</td>
+<td style="text-align: center;">(0.446)</td>
+<td style="text-align: center;">(0.487)</td>
+<td style="text-align: center;">(0.283)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">40 años: Profesional</td>
+<td style="text-align: center;">0.258</td>
+<td style="text-align: center;">0.384</td>
+<td style="text-align: center;">-0.031</td>
+<td style="text-align: center;">0.162</td>
+<td style="text-align: center;">0.260</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.401)</td>
+<td style="text-align: center;">(0.325)</td>
+<td style="text-align: center;">(0.394)</td>
+<td style="text-align: center;">(0.511)</td>
+<td style="text-align: center;">(0.281)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">45 años: Profesional</td>
+<td style="text-align: center;">0.322</td>
+<td style="text-align: center;">-0.263</td>
+<td style="text-align: center;">0.100</td>
+<td style="text-align: center;">0.511</td>
+<td style="text-align: center;">0.318</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.434)</td>
+<td style="text-align: center;">(0.379)</td>
+<td style="text-align: center;">(0.391)</td>
+<td style="text-align: center;">(0.555)</td>
+<td style="text-align: center;">(0.295)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Ref: childless_low_risk</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0;"><sup></sup> Note: Standard errors in parentheses. Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El nuevo análisis de categorías muestra que el matrimonio reconfigura la edad. Mientras que para las mujeres solteras cumplir 40 años marca el fin de la expectativa reproductiva, para las casadas la interacción es positiva y fuerte (β=1.58 en riesgo medio; β=0.70 en riesgo alto), lo que indica que el estatus civil extiende la ventana de riesgo percibido, transformando los 40 años de un momento de cierre en uno de “última oportunidad”. &lt;- Revisar esta interpretacion.</p>
+<p>Por otro lado, la interacción entre edad y profesión no evidenció efectos significativos.</p>
+<div class="cell">
+<div id="tbl-9" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;9: Modelos ordinales; No madre y Madre.
+</figcaption>
+<div aria-describedby="tbl-9-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="do-not-create-environment cell caption-top table table-sm table-striped small" data-quarto-postprocess="true">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<tbody>
+<tr class="odd">
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">&nbsp;</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Childless risk</td>
+<td data-quarto-table-cell-role="th" style="text-align: center; border-top: double; font-style: normal; font-weight: bold; padding: 0.2cm;">Mother risk</td>
+</tr>
+<tr class="even">
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Predictors</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+<td style="text-align: center; border-bottom: 1px solid; font-style: italic; font-weight: normal;">Estimates</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">age30</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.33 <sup>**</sup><br>
+(0.12)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.14 <sup></sup><br>
+(0.16)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">age35</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.04 <sup></sup><br>
+(0.13)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.76 <sup>***</sup><br>
+(0.15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">age40</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.30 <sup>*</sup><br>
+(0.14)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.46 <sup>***</sup><br>
+(0.14)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">age45</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.60 <sup>***</sup><br>
+(0.15)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-2.25 <sup>***</sup><br>
+(0.15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">marriedMarried</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.62 <sup>***</sup><br>
+(0.09)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.34 <sup>***</sup><br>
+(0.08)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profProfessional occupation</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.33 <sup>***</sup><br>
+(0.09)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.00 <sup></sup><br>
+(0.08)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">raceBlack</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.12 <sup></sup><br>
+(0.11)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.09 <sup></sup><br>
+(0.10)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">raceLatina</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.01 <sup></sup><br>
+(0.11)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.10 <sup></sup><br>
+(0.10)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_gender2</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.02 <sup></sup><br>
+(0.09)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.02 <sup></sup><br>
+(0.08)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_gender3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.81 <sup></sup><br>
+(0.84)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.05 <sup></sup><br>
+(0.75)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_gender4</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.40 <sup></sup><br>
+(0.67)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.61 <sup></sup><br>
+(0.68)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race2</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.82 <sup>***</sup><br>
+(0.16)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.80 <sup>***</sup><br>
+(0.15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.99 <sup></sup><br>
+(0.77)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.48 <sup></sup><br>
+(0.49)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race4</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.02 <sup></sup><br>
+(0.27)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.29 <sup></sup><br>
+(0.25)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race5</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">1.19 <sup></sup><br>
+(1.24)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.16 <sup></sup><br>
+(0.76)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race6</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.12 <sup></sup><br>
+(0.28)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.11 <sup></sup><br>
+(0.25)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_race7</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.35 <sup></sup><br>
+(0.84)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-1.22 <sup>*</sup><br>
+(0.59)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_eth2</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.31 <sup></sup><br>
+(0.18)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.12 <sup></sup><br>
+(0.15)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">resp_eth3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">1.54 <sup>***</sup><br>
+(0.45)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.82 <sup>*</sup><br>
+(0.34)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profile2</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.09 <sup></sup><br>
+(0.16)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.14 <sup></sup><br>
+(0.13)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profile3</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.19 <sup></sup><br>
+(0.16)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.30 <sup>*</sup><br>
+(0.13)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profile4</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.19 <sup></sup><br>
+(0.16)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.45 <sup>**</sup><br>
+(0.14)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profile5</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.17 <sup></sup><br>
+(0.16)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.10 <sup></sup><br>
+(0.13)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">profile6</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">-0.16 <sup></sup><br>
+(0.15)</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top;">0.49 <sup>***</sup><br>
+(0.14)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">Observations</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">1936</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm; border-top: 1px solid;">2768</td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">R<sup>2</sup> Nagelkerke</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.088</td>
+<td style="text-align: left; padding: 0.2cm; vertical-align: top; padding-top: 0.1cm; padding-bottom: 0.1cm;">0.205</td>
+</tr>
+<tr class="odd">
+<td colspan="3" style="text-align: right; font-style: italic; border-top: double black;">* p&lt;0.05&nbsp;&nbsp;&nbsp;** p&lt;0.01&nbsp;&nbsp;&nbsp;*** p&lt;0.001</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>El análisis de los modelos ordinales revela que los determinantes del riesgo de maternidad futura operan bajo lógicas distintas según si la mujer fue percibida como madre. Para las mujeres catalogadas como sin hijos, el riesgo percibido está estrechamente vinculado a una ventana biológica de oportunidad que alcanza su punto máximo a los 30 años (β=0.33,p&lt;0.01) antes de iniciar un descenso significativo a partir de los 40 años (β=−0.30,p&lt;0.05). En contraste, para aquellas que ya son madres, no existe un repunte de riesgo a los 30 años; por el contrario, la expectativa de tener más hijos decrece de manera lineal con la edad, mostrando una caída drástica ya a los 35 años (β=−0.76,p&lt;0.001) que se profundiza al llegar a los 45 años (β=−2.25,p&lt;0.001). Se percibe un cierre reproductivo mas temprano en mujeres que ya han iniciado su maternidad que en aquellas que aún no lo han hecho.</p>
+<p>El matrimonio sigue favoreciendo la percepcion de riesgo de maternidad, aunque su impacto es notablemente más fuerte para las mujeres sin hijos (β=0.62,p&lt;0.001) que para las madres (β=0.34,p&lt;0.001). Mientras que en el primer grupo el matrimonio se interpreta como la señal principal para iniciar la trayectoria familiar, en el segundo funciona como una señal de continuidad más moderada. El estatus profesional, reduce significativamente el riesgo percibido solo en el grupo sin hijos (β=−0.33,p&lt;0.001), mientras que para las madres, el hecho de poseer una ocupación profesional no evidenció influir sobre la probabilidad de tener más hijos.</p>
+<p>Los respondentes identificados en la categoría resp_race2 (Evaluador negro) muestran tendencia a percibir niveles más altos de riesgo tanto para mujeres sin hijos (β=0.82,p&lt;0.001) como para madres (β=0.80,p&lt;0.001). Por el contrario, variables como la raza del perfil evaluado o el género del respondente no alcanzaron niveles de significancia estadística en estos modelos ordinales específicos.</p>
+<div class="cell">
+<div id="tbl-10" class="cell quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;10: Cruces e interacciones adicionales
+</figcaption>
+<div aria-describedby="tbl-10-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<div class="cell-output-display">
+<table class="table lightable-classic table-condensed do-not-create-environment cell caption-top table-sm table-striped small" data-quarto-postprocess="true">
+<caption>Maternidad interacciones 2</caption>
+<colgroup>
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+<col style="width: 16%">
+</colgroup>
+<thead>
+<tr class="header">
+<th data-quarto-table-cell-role="th" style="text-align: left; empty-cells: hide; border-bottom: hidden;"></th>
+<th colspan="5" data-quarto-table-cell-role="th" style="text-align: center; border-bottom: hidden; padding-bottom: 0; padding-left: 3px; padding-right: 3px;"><div style="border-bottom: 1px solid #ddd; padding-bottom: 5px; ">
+(1)
+</div></th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th" style="text-align: left; border-top: 2px solid black; border-bottom: 1px solid black;"></th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">childless_high_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_low_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_med_risk</th>
+<th data-quarto-table-cell-role="th" style="text-align: center; border-top: 2px solid black; border-bottom: 1px solid black;">mother_high_risk</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">(Intercept)</td>
+<td style="text-align: center;">-1.188**</td>
+<td style="text-align: center;">-1.158***</td>
+<td style="text-align: center;">-2.473***</td>
+<td style="text-align: center;">-1.756***</td>
+<td style="text-align: center;">-1.024***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.365)</td>
+<td style="text-align: center;">(0.311)</td>
+<td style="text-align: center;">(0.311)</td>
+<td style="text-align: center;">(0.404)</td>
+<td style="text-align: center;">(0.262)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age30</td>
+<td style="text-align: center;">0.356*</td>
+<td style="text-align: center;">0.424**</td>
+<td style="text-align: center;">1.319***</td>
+<td style="text-align: center;">1.167***</td>
+<td style="text-align: center;">1.105***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.170)</td>
+<td style="text-align: center;">(0.151)</td>
+<td style="text-align: center;">(0.219)</td>
+<td style="text-align: center;">(0.221)</td>
+<td style="text-align: center;">(0.140)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age35</td>
+<td style="text-align: center;">0.056</td>
+<td style="text-align: center;">0.093</td>
+<td style="text-align: center;">2.077***</td>
+<td style="text-align: center;">1.022***</td>
+<td style="text-align: center;">0.993***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.176)</td>
+<td style="text-align: center;">(0.155)</td>
+<td style="text-align: center;">(0.200)</td>
+<td style="text-align: center;">(0.222)</td>
+<td style="text-align: center;">(0.137)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age40</td>
+<td style="text-align: center;">-0.553**</td>
+<td style="text-align: center;">-0.283+</td>
+<td style="text-align: center;">2.613***</td>
+<td style="text-align: center;">0.791***</td>
+<td style="text-align: center;">0.752***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.199)</td>
+<td style="text-align: center;">(0.163)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.229)</td>
+<td style="text-align: center;">(0.139)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">age45</td>
+<td style="text-align: center;">-0.673**</td>
+<td style="text-align: center;">-0.623***</td>
+<td style="text-align: center;">3.100***</td>
+<td style="text-align: center;">0.366</td>
+<td style="text-align: center;">0.444**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.217)</td>
+<td style="text-align: center;">(0.186)</td>
+<td style="text-align: center;">(0.194)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.149)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marriedMarried</td>
+<td style="text-align: center;">0.594*</td>
+<td style="text-align: center;">0.965***</td>
+<td style="text-align: center;">1.501***</td>
+<td style="text-align: center;">1.605***</td>
+<td style="text-align: center;">1.975***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.251)</td>
+<td style="text-align: center;">(0.219)</td>
+<td style="text-align: center;">(0.203)</td>
+<td style="text-align: center;">(0.281)</td>
+<td style="text-align: center;">(0.188)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">raceBlack</td>
+<td style="text-align: center;">0.391+</td>
+<td style="text-align: center;">0.380+</td>
+<td style="text-align: center;">0.633***</td>
+<td style="text-align: center;">0.467</td>
+<td style="text-align: center;">0.360*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.223)</td>
+<td style="text-align: center;">(0.205)</td>
+<td style="text-align: center;">(0.192)</td>
+<td style="text-align: center;">(0.288)</td>
+<td style="text-align: center;">(0.184)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">raceLatina</td>
+<td style="text-align: center;">-0.009</td>
+<td style="text-align: center;">0.277</td>
+<td style="text-align: center;">0.432*</td>
+<td style="text-align: center;">0.469+</td>
+<td style="text-align: center;">0.606***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.235)</td>
+<td style="text-align: center;">(0.205)</td>
+<td style="text-align: center;">(0.193)</td>
+<td style="text-align: center;">(0.284)</td>
+<td style="text-align: center;">(0.178)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profProfessional occupation</td>
+<td style="text-align: center;">-0.322</td>
+<td style="text-align: center;">-0.155</td>
+<td style="text-align: center;">-0.883***</td>
+<td style="text-align: center;">-0.705*</td>
+<td style="text-align: center;">-0.886***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.226)</td>
+<td style="text-align: center;">(0.198)</td>
+<td style="text-align: center;">(0.199)</td>
+<td style="text-align: center;">(0.304)</td>
+<td style="text-align: center;">(0.185)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_gender2</td>
+<td style="text-align: center;">-0.415**</td>
+<td style="text-align: center;">0.128</td>
+<td style="text-align: center;">-0.165</td>
+<td style="text-align: center;">-0.921***</td>
+<td style="text-align: center;">-0.288**</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.135)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.165)</td>
+<td style="text-align: center;">(0.099)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_gender3</td>
+<td style="text-align: center;">0.340</td>
+<td style="text-align: center;">0.978</td>
+<td style="text-align: center;">0.900</td>
+<td style="text-align: center;">0.940</td>
+<td style="text-align: center;">0.878</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.245)</td>
+<td style="text-align: center;">(1.031)</td>
+<td style="text-align: center;">(1.096)</td>
+<td style="text-align: center;">(1.267)</td>
+<td style="text-align: center;">(0.942)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_gender4</td>
+<td style="text-align: center;">1.038</td>
+<td style="text-align: center;">-5.400</td>
+<td style="text-align: center;">0.209</td>
+<td style="text-align: center;">-0.151</td>
+<td style="text-align: center;">0.484</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.861)</td>
+<td style="text-align: center;">(12.498)</td>
+<td style="text-align: center;">(0.950)</td>
+<td style="text-align: center;">(1.259)</td>
+<td style="text-align: center;">(0.794)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race2</td>
+<td style="text-align: center;">0.753**</td>
+<td style="text-align: center;">1.059***</td>
+<td style="text-align: center;">-0.021</td>
+<td style="text-align: center;">0.605*</td>
+<td style="text-align: center;">0.957***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.244)</td>
+<td style="text-align: center;">(0.211)</td>
+<td style="text-align: center;">(0.228)</td>
+<td style="text-align: center;">(0.268)</td>
+<td style="text-align: center;">(0.192)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race3</td>
+<td style="text-align: center;">-5.949</td>
+<td style="text-align: center;">-0.355</td>
+<td style="text-align: center;">-0.384</td>
+<td style="text-align: center;">0.295</td>
+<td style="text-align: center;">0.148</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(13.669)</td>
+<td style="text-align: center;">(0.723)</td>
+<td style="text-align: center;">(0.620)</td>
+<td style="text-align: center;">(0.851)</td>
+<td style="text-align: center;">(0.524)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race4</td>
+<td style="text-align: center;">0.418</td>
+<td style="text-align: center;">0.023</td>
+<td style="text-align: center;">0.216</td>
+<td style="text-align: center;">0.253</td>
+<td style="text-align: center;">0.393</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.357)</td>
+<td style="text-align: center;">(0.354)</td>
+<td style="text-align: center;">(0.317)</td>
+<td style="text-align: center;">(0.475)</td>
+<td style="text-align: center;">(0.288)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race5</td>
+<td style="text-align: center;">-3.514</td>
+<td style="text-align: center;">1.140</td>
+<td style="text-align: center;">2.215+</td>
+<td style="text-align: center;">-2.239</td>
+<td style="text-align: center;">0.990</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(9.971)</td>
+<td style="text-align: center;">(1.259)</td>
+<td style="text-align: center;">(1.195)</td>
+<td style="text-align: center;">(9.255)</td>
+<td style="text-align: center;">(1.206)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race6</td>
+<td style="text-align: center;">0.382</td>
+<td style="text-align: center;">0.287</td>
+<td style="text-align: center;">0.130</td>
+<td style="text-align: center;">0.450</td>
+<td style="text-align: center;">0.271</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.398)</td>
+<td style="text-align: center;">(0.340)</td>
+<td style="text-align: center;">(0.308)</td>
+<td style="text-align: center;">(0.430)</td>
+<td style="text-align: center;">(0.282)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_race7</td>
+<td style="text-align: center;">-0.678</td>
+<td style="text-align: center;">-1.544</td>
+<td style="text-align: center;">0.107</td>
+<td style="text-align: center;">0.441</td>
+<td style="text-align: center;">-0.945</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(1.090)</td>
+<td style="text-align: center;">(1.182)</td>
+<td style="text-align: center;">(0.745)</td>
+<td style="text-align: center;">(1.011)</td>
+<td style="text-align: center;">(0.735)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_eth2</td>
+<td style="text-align: center;">0.406</td>
+<td style="text-align: center;">0.321</td>
+<td style="text-align: center;">0.198</td>
+<td style="text-align: center;">-0.323</td>
+<td style="text-align: center;">0.057</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.264)</td>
+<td style="text-align: center;">(0.216)</td>
+<td style="text-align: center;">(0.187)</td>
+<td style="text-align: center;">(0.252)</td>
+<td style="text-align: center;">(0.171)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_eth3</td>
+<td style="text-align: center;">0.635</td>
+<td style="text-align: center;">1.564**</td>
+<td style="text-align: center;">0.286</td>
+<td style="text-align: center;">-0.136</td>
+<td style="text-align: center;">1.106*</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.659)</td>
+<td style="text-align: center;">(0.489)</td>
+<td style="text-align: center;">(0.519)</td>
+<td style="text-align: center;">(0.668)</td>
+<td style="text-align: center;">(0.442)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">resp_parent2</td>
+<td style="text-align: center;">0.005</td>
+<td style="text-align: center;">0.272*</td>
+<td style="text-align: center;">0.401***</td>
+<td style="text-align: center;">0.481**</td>
+<td style="text-align: center;">0.338***</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.136)</td>
+<td style="text-align: center;">(0.117)</td>
+<td style="text-align: center;">(0.108)</td>
+<td style="text-align: center;">(0.160)</td>
+<td style="text-align: center;">(0.100)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profile2</td>
+<td style="text-align: center;">-0.085</td>
+<td style="text-align: center;">-0.150</td>
+<td style="text-align: center;">-0.502**</td>
+<td style="text-align: center;">-0.304</td>
+<td style="text-align: center;">-0.287+</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.184)</td>
+<td style="text-align: center;">(0.170)</td>
+<td style="text-align: center;">(0.242)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profile3</td>
+<td style="text-align: center;">-0.014</td>
+<td style="text-align: center;">-0.177</td>
+<td style="text-align: center;">-0.474**</td>
+<td style="text-align: center;">-0.228</td>
+<td style="text-align: center;">-0.191</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.227)</td>
+<td style="text-align: center;">(0.186)</td>
+<td style="text-align: center;">(0.171)</td>
+<td style="text-align: center;">(0.243)</td>
+<td style="text-align: center;">(0.160)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profile4</td>
+<td style="text-align: center;">0.164</td>
+<td style="text-align: center;">-0.226</td>
+<td style="text-align: center;">-0.536**</td>
+<td style="text-align: center;">-0.546*</td>
+<td style="text-align: center;">-0.067</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.221)</td>
+<td style="text-align: center;">(0.188)</td>
+<td style="text-align: center;">(0.172)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.159)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profile5</td>
+<td style="text-align: center;">0.168</td>
+<td style="text-align: center;">-0.144</td>
+<td style="text-align: center;">-0.224</td>
+<td style="text-align: center;">-0.146</td>
+<td style="text-align: center;">-0.170</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.223)</td>
+<td style="text-align: center;">(0.188)</td>
+<td style="text-align: center;">(0.170)</td>
+<td style="text-align: center;">(0.243)</td>
+<td style="text-align: center;">(0.162)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">profile6</td>
+<td style="text-align: center;">0.251</td>
+<td style="text-align: center;">-0.190</td>
+<td style="text-align: center;">-0.752***</td>
+<td style="text-align: center;">-0.388</td>
+<td style="text-align: center;">-0.239</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.214)</td>
+<td style="text-align: center;">(0.183)</td>
+<td style="text-align: center;">(0.174)</td>
+<td style="text-align: center;">(0.246)</td>
+<td style="text-align: center;">(0.158)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marriedMarried × raceBlack</td>
+<td style="text-align: center;">-0.327</td>
+<td style="text-align: center;">-0.337</td>
+<td style="text-align: center;">-0.241</td>
+<td style="text-align: center;">-0.403</td>
+<td style="text-align: center;">-0.203</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.316)</td>
+<td style="text-align: center;">(0.272)</td>
+<td style="text-align: center;">(0.253)</td>
+<td style="text-align: center;">(0.364)</td>
+<td style="text-align: center;">(0.238)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marriedMarried × raceLatina</td>
+<td style="text-align: center;">-0.062</td>
+<td style="text-align: center;">-0.242</td>
+<td style="text-align: center;">-0.089</td>
+<td style="text-align: center;">-0.359</td>
+<td style="text-align: center;">-0.330</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.326)</td>
+<td style="text-align: center;">(0.273)</td>
+<td style="text-align: center;">(0.256)</td>
+<td style="text-align: center;">(0.358)</td>
+<td style="text-align: center;">(0.234)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">raceBlack × profProfessional occupation</td>
+<td style="text-align: center;">-0.183</td>
+<td style="text-align: center;">-0.268</td>
+<td style="text-align: center;">-0.178</td>
+<td style="text-align: center;">-0.388</td>
+<td style="text-align: center;">0.068</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.297)</td>
+<td style="text-align: center;">(0.259)</td>
+<td style="text-align: center;">(0.244)</td>
+<td style="text-align: center;">(0.373)</td>
+<td style="text-align: center;">(0.227)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">raceLatina × profProfessional occupation</td>
+<td style="text-align: center;">-0.134</td>
+<td style="text-align: center;">-0.332</td>
+<td style="text-align: center;">-0.162</td>
+<td style="text-align: center;">-0.151</td>
+<td style="text-align: center;">-0.110</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.308)</td>
+<td style="text-align: center;">(0.260)</td>
+<td style="text-align: center;">(0.247)</td>
+<td style="text-align: center;">(0.360)</td>
+<td style="text-align: center;">(0.224)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">marriedMarried × profProfessional occupation</td>
+<td style="text-align: center;">-0.094</td>
+<td style="text-align: center;">-0.079</td>
+<td style="text-align: center;">0.363+</td>
+<td style="text-align: center;">-0.112</td>
+<td style="text-align: center;">0.145</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: center;">(0.266)</td>
+<td style="text-align: center;">(0.225)</td>
+<td style="text-align: center;">(0.210)</td>
+<td style="text-align: center;">(0.307)</td>
+<td style="text-align: center;">(0.195)</td>
+</tr>
+</tbody><tfoot>
+<tr class="odd">
+<td style="text-align: left; padding: 0;"><span style="font-style: italic;">Ref: childless_low_risk</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left; padding: 0;"><sup></sup> Note: Standard errors in parentheses. Significance levels: * p &lt; 0.05, ** p &lt; 0.01, *** p &lt; 0.001</td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+</tfoot>
+
+</table>
+</div>
+</div>
+</figure>
+</div>
+</div>
+<p>Un hallazgo sutil pero consistente es que los coeficientes de la interacción entre matrimonio y raza (<code>marriedMarried:raceBlack</code> y <code>marriedMarried:raceLatina</code>) son negativos en casi todas las categorías de riesgo (entre -0.20 y -0.40). (No significativos)</p>
+<p>Esto podría sugerir que el matrimonio tiene un impacto “pro-maternidad” ligeramente menor para las mujeres negras y latinas que para las mujeres blancas. En las mujeres blancas, el matrimonio es una señal “obligatoria” para disparar la expectativa de hijos; mientras que a los otros grupos, se les pareciera asignar una alta probabilidad de maternidad independientemente de la presencia de vínculo matrimonial. (En todo caso, los efectos no son significativos.)</p>
+<p>Al observar la interacción entre raza y profesión, destaca que para las mujeres negras profesionales (<code>raceBlack:profProfessional</code>), el coeficiente es negativo para casi todos los perfiles de riesgo, excepto para <code>mother_high_risk</code> (β=0.07). (No significativo)</p>
+<p>En la categoría <code>mother_low_risk</code>, la interacción entre matrimonio y profesión es Particularmente positiva (β=0.38). (No significativa).</p>
+
+</main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>

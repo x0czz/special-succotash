@@ -1,0 +1,611 @@
+---
+title: "Documento de análisis"
+format: html
+editor: visual
+---
+
+```{r}
+#| include: false
+library(parameters)
+library(haven)
+library(tidyverse)
+library(sjPlot)
+library(MASS)
+library(nnet)
+library(ordinal)
+library(marginaleffects)
+library(modelsummary)
+library(kableExtra)
+options(scipen = 999)
+data_long_procesado <- readRDS("C:/Users/InBOT/Desktop/Paper categorizacion/data_long_procesado.rds")
+data_long <- data_long_procesado
+data_long_def <- readRDS("C:/Users/InBOT/Desktop/Paper categorizacion/DATASETFINAL.rds")
+
+data_long_def$categoria_excluyente <- as.factor(data_long_def$categoria_excluyente)
+data_long_def$categoria_excluyente <- relevel(data_long_def$categoria_excluyente, ref = "childless_low_risk")
+
+data_long_def$categoria_excluyente <- factor(data_long_def$categoria_excluyente, 
+    levels = c(
+      "childless_low_risk", 
+      "childless_med_risk", 
+      "childless_high_risk", 
+      "mother_low_risk", 
+      "mother_med_risk", 
+      "mother_high_risk"
+    ))
+
+multinom_8 <-  multinom(
+  categoria_excluyente ~ age + married + prof + race +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long_def
+)
+
+coef_8 <- summary(multinom_8)$coefficients
+se_8 <- summary(multinom_8)$standard.errors
+
+# Calcular estadísticos Z
+z_8 <- coef_8 / se_8
+
+# Calcular P-values (distribución normal de dos colas)
+p_8 <- (1 - pnorm(abs(z_8), 0, 1)) * 2
+
+
+
+data_long_nonnever <- data_long %>%
+  filter(potential != "Never") %>%
+  mutate(potential = droplevels(potential))
+table(data_long_nonnever$potential)
+
+data_long_nonnever$potential <- factor(
+  data_long_nonnever$potential,
+  levels = rev(levels(data_long_nonnever$potential)),
+  ordered = TRUE
+)
+
+
+
+modelo_ord <- clm( potential_ord~ age + married + prof + race + 
+                    resp_gender + resp_race + resp_eth + resp_parent + profile,
+                  data = data_long,
+                  link = "logit")
+
+modelo_multinom <- multinom(
+  potential ~ age + married + prof + race +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long
+)
+
+s <- summary(modelo_multinom)
+
+# Estadísticos z
+z <- s$coefficients / s$standard.errors
+
+# p-values (Wald test)
+p_values <- 2 * (1 - pnorm(abs(z)))
+
+
+modelo_ord_solomaternidad <- clm( potential_ord~ age + married + prof + race + 
+                     resp_gender + resp_race + resp_eth + resp_parent + profile,
+                   data = data_long_nonnever,
+                   link = "logit")
+
+modelo_ord_solomaternidad_parent <- clm( potential~ age + married + prof + race + parent+ resp_gender + resp_race + resp_eth + resp_parent + profile, data = data_long_nonnever, link = "logit")
+
+
+
+modelo_any_future_baby <- glm(
+  any_future_baby ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long,
+  family = binomial(link = "logit")
+)
+
+modelo_multinom_parent <- multinom(formula = potential ~ age + married + prof + race + parent + resp_gender + resp_race + resp_eth + resp_parent + 
+    profile, data = data_long)
+
+z_vals <- summary(modelo_multinom_parent)$coefficients /
+          summary(modelo_multinom_parent)$standard.errors
+
+p_vals <- 2 * (1 - pnorm(abs(z_vals)))
+
+multinom_no_interacciones <- multinom(
+  categoria_excluyente ~ age + married + age + prof + race + 
+    resp_gender + resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+
+#SUBSETs PARA CHILDLESS Y MOTHER
+data_childless <- data_long_def[grepl("^childless", data_long_def$categoria_excluyente), ]
+
+
+data_mother <- data_long_def[grepl("^mother", data_long_def$categoria_excluyente), ]
+#APLICAR "ORDERED" A LA VARIABLE
+data_childless$categoria_excluyente <- factor(
+  data_childless$categoria_excluyente, 
+  levels = c("childless_low_risk", "childless_med_risk", "childless_high_risk"), 
+  ordered = TRUE
+)
+#APLICAR "ORDERED" A LA VARIABLE
+data_mother$categoria_excluyente <- factor(
+  data_mother$categoria_excluyente, 
+  levels = c("mother_low_risk", "mother_med_risk", "mother_high_risk"), 
+  ordered = TRUE
+)
+
+ord_childless <- polr(
+  categoria_excluyente ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + profile, 
+  data = data_childless, 
+  Hess = TRUE
+)
+
+ord_mother <- polr(
+  categoria_excluyente ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + profile, 
+  data = data_mother, 
+  Hess = TRUE
+)
+
+multinom_interacciones <- multinom(
+  categoria_excluyente ~ age * married + age * prof + race + 
+    resp_gender + resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+multinom_exploratorio <- multinom(
+  categoria_excluyente ~ age + married * race + prof * race + 
+    married * prof + resp_gender + 
+    resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+
+model_ord_tab <- modelsummary::modelsummary(
+  modelo_ord,
+  coef_map = c(
+    "age30" = "30 years old",
+    "age40" = "40 years old",
+    "age45" = "45 years old",
+    "marriedMarried" = "Married",
+    "profProfessional occupation" = "Professional occupation",
+    "resp_race2" = "Respondent race 2",
+    "resp_race7" = "Respondent race 7",
+    "resp_eth3" = "Respondent ethnicity 3",
+    "profile4" = "Profile 4"
+  ),
+  coef_select = broom::tidy(modelo_ord) %>%
+    filter(term %in% c(
+      "age30", "age40", "age45",
+      "marriedMarried",
+      "profProfessional occupation",
+      "resp_race2", "resp_race7",
+      "resp_eth3",
+      "profile4"
+    )) %>%
+    pull(term),
+  statistic = "std.error",
+  stars = c('*' = .05, '**' = .01, '***' = .001),
+  output = "flextable"
+)
+
+
+```
+
+El análisis de los determinantes en la categorización de la maternidad futura se realizó mediante la estimación de un modelo logit ordinal, utilizando la variable dependiente *potential_ord*, la cual consiste en una codificación ascendente que va desde la intención más próxima hasta la postergación definitiva (desde “Próximos 2 años” hasta “Nunca”).
+
+Nota de interpretación: Los coeficientes positivos indican una mayor probabilidad de situar el perfil en categorías de mayor retraso, mientras que los coeficientes negativos sugieren una percepción de la maternidad más inminente.
+
+```{r}
+#| label: tbl-1
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad futura Ordinal"
+params <- model_parameters(modelo_ord)
+params_sig <- params[params$p < 0.05, ]
+
+tab_model(
+  modelo_ord,
+  string.est = "Estimates",
+  transform = NULL,
+  terms = params_sig$Parameter,
+  keep = "^(?!.*\\|).*$",
+  p.style = "stars",
+  pred.labels = c("Edad: 30", "Edad : 40", "Edad: 45", "Married",
+                  "Profesional", "Negra", 
+                  "Raza: Otro", "Resp Eth: 3", "Perfil 4"),
+  show.ci = FALSE,
+  collapse.se = TRUE,
+  dv.labels = "Maternidad potencial (Ordinal)"
+  )
+
+```
+
+En lo que respecta a las características del perfil evaluado, los resultados sugieren que el rango de edad es el predictor con mayor fuerza explicativa. Se observa que el perfil de 30 años presenta una predisposición significativamente mayor a ser percibido como madre en el corto plazo en comparación con el grupo de referencia de 25 años (β=−0.27,p\<0.001). No obstante, el efecto se invierte en el resto de las categorias, y aumenta drásticamente al alcanzar los 40 años (β=0.74,p\<0.001) y los 45 años (β=1.57,p\<0.001), donde la probabilidad de que los encuestados proyecten la maternidad hacia el umbral de los diez años o la categoría "Nunca" aumenta de forma exponencial. (revisar la ordinalidad).
+
+Asimismo, el estatus civil y la ocupación profesional emergen como elementos que tambien moldean la expectativas. Estar casada ejerce un efecto de aceleración en la percepción de los respondentes (β=−0.52,p\<0.001), reduciendo la probabilidad de que el perfil sea ubicado en categorías de postergación. En contraste, poseer una ocupación de nivel profesional se asocia con una percepción de retraso de la maternidad (β=0.22,p\<0.001), lo que podría sugerir la persistencia de estereotipos que vinculan el desarrollo de carreras calificadas con la demora de la vida familiar.
+
+Por otro lado, el modelo revela que las características del respondente también condicionan el juicio sobre la maternidad. Se identificaron variaciones significativas según la identidad étnico-racial de quien contesta, destacando que ciertos grupos de respondentes tienden a proyectar calendarios de maternidad mucho más tempranos que otros, como es el caso de las categorías `resp_race2 (negra en esta codificacion)` y `resp_eth3(hispanic white / hispanic other)`. Sin embargo, factores como el género del respondente o su propia condición de padre o madre no evidencian influir en la evaluación de los perfiles.
+
+En conjunto, los hallazgos sugieren que la percepción social sobre cuándo una mujer tendrá hijos está fuertemente anclada en una lógica de "reloj biológico", donde el matrimonio y la carrera profesional actúan como señales opuestas.
+
+```{r}
+#| label: tbl-2
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad Futura Multinomial"
+
+mis_etiquetas <- c(
+  "age30" = "Edad: 30",
+  "age35" = "Edad: 35",
+  "age40"      = "Edad:45",
+  "age45" = "Edad: 45",
+  "marriedMarried" = "Married",
+  "parentMother" = "Madre",
+   "profProfessional occupation" = "Profesional",
+   "profile2" = "Perfil 2",
+  "profile3" = "Perfil 3",
+  "Profile4" = "Perfil 4",
+  "profile4" = "Pefil 5",
+  "resp_gender2" = "Evaluador: Mujer",
+  "resp_race2" = "Evaluador: Negro",
+  "resp_race3" = "Evaluador: Asiatico",
+  "resp_parent2" = "Evaluador: Padre",
+  "resp_race7" = "Evaluador: race7",
+  "resp_eth3" = "Evaluador: eth3",
+  "age30:marriedMarried" = "30 Años: Married",
+  "age35:marriedMarried" = "35 Años: Married",
+  " age40:marriedMarried" = "40 Años: Married",
+"age45:marriedMarried" = "45 Años: Married",
+"age30:profProfessional occupation" = " 30 años: Profesional",
+" age35:profProfessional" = " 35 años: Profesional",
+"age40:profProfessional occupation" = " 40 años: Profesional",
+"age45:profProfessional occupation" = " 45 años: Profesional",
+"marriedMarried:raceBlack" = "Married: Negra",
+"marriedMarried:raceLatina" = "Married: Latina",
+"raceBlack:profProfessional occupation" = "Negra: Profesional",
+"raceLatina:profProfessional occupation" = "Latina: Profesional",
+"marriedMarried:profProfessional occupation" = "Married: Profesional")
+  
+
+modelsummary(
+  modelo_multinom,
+  shape = term ~ response,             # Categorías en columnas
+  estimate = "{estimate}{stars}",
+  statistic = "({std.error})",         
+  coef_map = mis_etiquetas,           
+  stars = TRUE,
+  gof_omit = '.*',
+  title = "Maternidad multinomial",# Limpia el final de la tabla
+  output = "kableExtra"
+) %>%
+  kable_classic(
+    full_width = FALSE, 
+    html_font = "Times New Roman"      # Tipografía de la imagen
+  ) %>%
+  kable_styling(
+    latex_options = c("scale_down", "hold_position"), # Escala en PDF
+    bootstrap_options = c("condensed")                # Compacta en HTML
+  ) %>%
+  row_spec(0, extra_css = "border-top: 2px solid black; border-bottom: 1px solid black;") %>%
+  footnote(
+    general = "Note: Standard errors in parentheses. Significance levels: * p < 0.05, ** p < 0.01, *** p < 0.001",
+    general_title = "Ref: Nunca"
+  )
+
+```
+
+El análisis de los factores que influyen en la percepción del tiempo de maternidad se profundizó mediante la estimación de un modelo logístico multinomial, tomando la categoría "Nunca" como nivel de referencia de la variable dependiente. A diferencia del modelo ordinal, este abordaje permite observar cómo cada variable predictora afecta la probabilidad relativa de situar a un perfil en una ventana temporal específica (2, 3, 4, 5-9 o 10 años) frente a la opción de no tener hijos definitivamente. Esto serviría para identificar de manera mas minuciosa las variaciones en las expectativas sociales, confirmando que las comparaciones no son uniformes a lo largo de la escala temporal.
+
+En cuanto a las características del perfil evaluado, el estatus civil y la edad biológica mantienen una influencia preponderante y significativa. Para las mujeres casadas, se observa un incremento notable en la probabilidad de ser ubicadas en la categoría de maternidad más próxima frente a la categoría de referenmicia "Nunca" (β=0.58,p\<0.001), mienentras que disminuye sustantivamente la probabilidad de ser situadas en la ventana de 10 años (β=−0.95,p\<0.001). Por su parte, el efecto de la edad revela una frontera biológica clara en la percepción de los evaluadores; para los perfiles de 40 y 45 años, las probabilidades de pertenecer a cualquier categoría de maternidad activa frente a "Nunca" son muy bajas, con coeficientes negativos notablemente menores . (p=0.000). En contraste, el estatus profesional actúa como un factor de postergación moderado pero constante: ser profesional aumenta la probabilidad de que se proyecte la maternidad a un plazo de 5 a 9 años frente a "Nunca" (β=0.27,p=0.014), pero reduce significativamente la probabilidad de que se perciba como un evento inminente en los próximos 2 años (β=−0.27,p=0.001).
+
+Respecto a las características sociodemográficas de los respondentes, el modelo multinomial sugiere sesgos vinculados a la identidad étnico racial. Los evaluadores identificados con la categoría `resp_race2(negro)` muestran tendencia a preferir categorías de maternidad activa (especialmente el plazo de 2 años) sobre la opción "Nunca" (β=1.40,p\<0.001). De igual manera, los respondentes de la categoría de etnia `resp_eth3(hispanic white / hispanic other)` presentan una probabilidad significativamente mayor de proyectar una maternidad inmediata en lugar de una ausencia de descendencia (β=0.94,p=0.009).
+
+Finalmente, el análisis de los perfiles específicos del experimento (`profile`) muestra que hay respuestas diferenciadas que el modelo ordinal no lograba capturar con total precisión. Por ejemplo, el `profile4` presenta una significancia estadística robusta en todas las categorías de tiempo frente a "Nunca", indicando que este perfil posee atributos que lo alejan consistentemente de la percepción de renuncia a la maternidad o infertilidad.
+
+Comentario: La versión ordinal del modelo parece vulnerar el supuesto de ordinalidad de la variable dependiente. Si bien es razonable interpretar que la categoría *“nunca”* representa un horizonte temporal más lejano que *“10 años o más”*, esta jerarquía se vuelve ambigua al momento de interpretar los coeficientes en edades más avanzadas. En particular, para mujeres de 45 años, un coeficiente elevado podría interpretarse como una mayor cercanía tanto a la postergación prolongada (*“10 años o más”*) como a la renuncia definitiva (*“nunca”*), dos categorías que no son sustantivamente equivalentes en este tramo etario. En este contexto, resulta conceptualmente más coherente, para los tramos de edad mas avanzada, pensar la decisión en términos de una dicotomía entre el horizonte reproductivo más próximo posible (*“en los próximos dos años”*) y no tener hijos (*“nunca”*).
+
+Resulta pertinente estimar un modelo alternativo que excluya la categoría *“nunca”* y considere únicamente las restantes categorías temporales. Esta especificación permite evaluar la robustez de los resultados y ofrece una interpretación paralela del modelo.
+
+```{r}
+#| label: tbl-3
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad futura Ordinal (excluye nunca)"
+params <- model_parameters(modelo_ord_solomaternidad)
+params_sig <- params[params$p < 0.05, ]
+
+tab_model(
+  modelo_ord_solomaternidad,
+  transform = NULL,
+   string.est = "Estimates",
+  terms = params_sig$Parameter,
+  keep = "^(?!.*\\|).*$",
+  p.style = "stars",
+  pred.labels = c("Edad: 30", "Edad: 35", "Edad: 40", "Edad: 45", "Married",
+                  "Profesional", 
+                  "Evaluador: Mujer", "Evaluador: Negro", "Evaluador: Etnia 3",
+                  "Evaluador: Padre"),
+  show.ci = FALSE,
+  collapse.se = TRUE,
+  dv.labels = "Maternidad potencial (Ordinal, excluyendo Nunca)")
+```
+
+Este nuevo análisis emplea un modelo logit ordinal sobre una muestra restringida que excluye la categoría "*Nunca*" (por lo tanto excluye tambien las observaciones que categorizaron al perfil como nunca), lo que permite observar categorización de la maternidad únicamente entre quienes si son percibidos como futuros padres.
+
+En cuanto a las características del perfil, los resultados revelan un cambio fundamental en la lógica de la edad biológica cuando se elimina la opción de no tener hijos. A diferencia del modelo general, donde la edad avanzada predecía la categoría "*Nunca, o 10 años o mas*", en este modelo todas las categorías de edad presentan coeficientes negativos y altamente significativos (p\<0.001). Esto sugiere que, una vez que el encuestado asume que la mujer efectivamente tendrá hijos, aparece un fenomeno que podria denominarse como "de urgencia" que aumenta con la edad: los perfiles de mayor edad son vistos como sujetos que se enfrentan al "ahora o nunca". El efecto es particularmente intenso en las edades de 35 y 40 años (β=−0.67 y β=−0.73 respectivamente), lo que refuerza la idea de una ventana de oportunidad que se estrecha.
+
+El impacto del estatus civil y profesional se mantienen como un pilar del modelo. Estar casada constituye el predictor más fuerte del modelo (β=−0.91,p\<0.001). Por su parte, la ocupación profesional continúa operando como un factor de retraso (β=0.31,p\<0.001).
+
+Respecto a las características del respondente, el modelo revela matices que no eran tan evidentes en el análisis previo. El género del respondente resulta significativo, indicando que ciertos grupos perciben una mayor urgencia en los perfiles evaluados en comparación con la referencia. Asimismo, la condición de ser padre o madre del respondente (`resp_parent2`) adquiere aquí una significancia estadística clara (β=−0.25,p\<0.001), demostrando que quienes ya tienen hijos tienden a proyectar calendarios de maternidad más próximos para los perfiles analizados.
+
+Al comparar ambos modelos ordinales, el principal cambio se encuentra en la variable edad. En el primer modelo, la edad avanzada (40 y 45 años) presentaba coeficientes positivos sustanciales, actuando determinantes de desplazamiento hacia la categoría "Nunca". Sin embargo, al excluir dicha categoría, los coeficientes se vuelven negativos y significativos, sugieriendo la "urgencia".
+
+En cuanto a las características del respondente; en el primer modelo ordinal las variables como el genero o el ser padre tenian una relevancia marginal (revisar significancia). Mientras que en este modelo, las variables adquieren evidencia a favor de su efecto.
+
+```{r}
+#| label: tbl-4
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad futura Ordinal (excluye nunca y controla por parent)"
+params <- model_parameters(modelo_ord_solomaternidad_parent)
+params_sig <- params[params$p < 0.05, ]
+
+tab_model(
+  modelo_ord_solomaternidad_parent,
+  transform = NULL,
+   string.est = "Estimates",
+  terms = params_sig$Parameter,
+  keep = "^(?!.*\\|).*$",
+  p.style = "stars",
+  pred.labels = c("Edad: 30", "Edad: 35", "Edad: 40", "Edad: 45", "Married",
+                  "Profesional", "Madre",
+                  "Evaluador: Mujer", "Evaluador: Negro", "Evaluador: Etnia 2", "Evaluador: Etnia 3",
+                  "Evaluador: Padre"),
+  show.ci = FALSE,
+  collapse.se = TRUE,
+  dv.labels = "Maternidad potencial (Ordinal, excluyendo Nunca y controlando por Parent)")
+
+```
+
+Por otra parte, al ingresar al segundo modelo ordinal la variable parent (del perfil evaluado), se observa un cambio en la jerarquia de los predictores. Pareciera que la variable de maternidad previa absorbe parte del efecto que anteriormente se atribuia exclusivamente a la edad y el matrimonio. (Revisar estos modelos)
+
+La variable Parent se posiciona como el coeficiente mas fuerte del modelo (beta = -1.52, p\< 0.001), lo que indica que el hecho de tener hijos previos acelera la expectativa de un nuevo nacimiento en comparacion con los perfiles catalogados como sin hijos.
+
+Otro efecto de la inclusion de la variable, es la atenuacion a la vez de los coeficientes de las variables edad y estado civil. (podria ser que edad y estado civil hayan estado siendo como proxy de parent...?). Especificamente, el impacto del matrimonio se reduce de forma notable al controlar por la percepción de la existencia de hijos. Del mismo modo, aunque la edad avanzada sigue asociendose con mayor inmediatez, su magnitud se modera.
+
+A pesar de la redistribucion de lo pesos en las magnitudes, el modelo exhibe robustez en cuanto a mantener la direccion de los coeficientes y mantener significancias.
+
+```{r}
+#| label: tbl-5
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad futura Nominal (controlando por parent)"
+
+params <- model_parameters(modelo_multinom_parent)
+coefs_significativos <- params$Parameter[params$p < 0.05]
+
+nombres_filtrados <- unique(coefs_significativos)
+
+
+modelsummary(
+  modelo_multinom_parent,
+  shape = term ~ response,             # Categorías en columnas
+  estimate = "{estimate}{stars}",
+  statistic = "({std.error})",         
+  coef_map = mis_etiquetas,           
+  stars = TRUE,
+  gof_omit = '.*',
+  title = "Maternidad multinomial 2",# Limpia el final de la tabla
+  output = "kableExtra"
+) %>%
+  kable_classic(
+    full_width = FALSE, 
+    html_font = "Times New Roman"      # Tipografía de la imagen
+  ) %>%
+  kable_styling(
+    latex_options = c("scale_down", "hold_position"), # Escala en PDF
+    bootstrap_options = c("condensed")                # Compacta en HTML
+  ) %>%
+  row_spec(0, extra_css = "border-top: 2px solid black; border-bottom: 1px solid black;") %>%
+  footnote(
+    general = "Note: Standard errors in parentheses. Significance levels: * p < 0.05, ** p < 0.01, *** p < 0.001",
+    general_title = "Ref: Nunca"
+  )
+```
+
+Al incluir la variable Parent al modelo multinomial, se reconfiguran las probabilidades temporales. En el primer modelo, el matrimonio era el principal motor de la inmediatez (próximos 2 años). Sin embargo, al añadir la maternidad, vemos que esta variable "absorbe" parte de ese efecto y se convierte en el predictor más fuerte de los extremos. Específicamente, `parentMother` actúa con una lógica de exclusión para el largo plazo (coeficientes muy negativos para 5 y 10 años) y una lógica de aceleración para el corto plazo (coeficiente positivo y significativo para los próximos 2 años). Esto significa que la percepción de la presencia de un hijo previo "elimina" en la mente del evaluador la posibilidad de una espera larga; o el siguiente hijo llega pronto, o no llegará nunca.
+
+*comentario: La consistencia de los resultados a través de los tres modelos confirma que el matrimonio y la ocupación profesional son los predictores más robustos del calendario reproductivo percibido, manteniendo niveles de significancia (*p\<0.001*) y direcciones de efecto constantes en todas las especificaciones: el matrimonio actúa invariablemente como un acelerador de la maternidad, mientras que el estatus profesional opera de forma persistente como un factor de postergación.*
+
+*edad se mantiene como una variable relevante en todos los análisis, independientemente de si se evalúa madre vs no madre o la postergacion.*
+
+------------------------------------------------------------------------
+
+```{r}
+#| label: tbl-6
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Maternidad futura (dicotomica)"
+params <- model_parameters(modelo_any_future_baby)
+params_sig <- params[params$p < 0.05, ]
+
+
+tab_model(
+  modelo_any_future_baby,
+  rm.terms = "(Intercept)",
+  transform = NULL,
+   string.est = "Estimates",
+  terms = params_sig$Parameter,
+  keep = "^(?!.*\\|).*$",
+  p.style = "stars",
+  pred.labels = c("Edad: 35", "Edad: 40", "Edad: 45", "Married",
+                  "Profesional", "Madre",
+                  "Evaluador: Mujer", "Evaluador: Negro", "Evaluador: Raza 7", "Perfil 3", "Perfil 4", "Perfil 6"),
+  show.ci = FALSE,
+  collapse.se = TRUE,
+  dv.labels = ("Hijos futuros (Binaria)"))
+```
+
+Este modelo logístico binario identifica que la edad y la perepción de paridad previa actúan como los determinantes fundamentales de la "frontera" reproductiva. Los coeficientes de edad muestran un colapso en la probabilidad percibida que inicia significativamente a los 35 años y se intensifica drásticamente a los 40 (β=−2.28) y 45 años (β=−3.03, p\<0.001), lo que confirma que el reloj biológico es un criterio primario para descartar la maternidad futura. A esto se suma que el hecho de ser percibida como madre (`parentMother`) reduce significativamente la expectativa de tener más hijos en el futuro (β=−0.46), revelando una norma social donde la paridad existente se interpreta como una señal de completitud familiar que disminuye la probabilidad de nuevos hijos. (?
+
+En contraste con los modelos de tiempo futuro, donde el matrimonio y la profesión eran los motores principales, en este análisis de ocurrencia pierden protagonismo relativo. Aunque el matrimonio mantiene un efecto positivo (β=0.21,p=0.007) y la profesión uno negativo (β=−0.15,p=0.041), sus magnitudes son marginales frente al peso de la edad, sugiriendo que estos factores regulan el "cuándo" pero tienen poca fuerza para alterar el "si". La raza del perfil sigue sin evidenciar efecto (p\>0.5), hasta el momento es transversal en el analisis; la etnia no influye en la percepción de capacidad o intención reproductiva Finalmente, la fuerte significancia de las variables del respondente indica que la proyección de la fecundidad ajena tiene parte de juicio subjetivo condicionado por género y raza del evaluador.
+
+------------------------------------------------------------------------
+
+```{r}
+#| label: tbl-7
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Cruces: Parent y risk"
+params <- model_parameters(multinom_8)
+coefs_significativos <- params$Parameter[params$p < 0.05]
+
+nombres_filtrados <- unique(coefs_significativos)
+
+
+modelsummary(
+  multinom_8,
+  shape = term ~ response,             # Categorías en columnas
+  estimate = "{estimate}{stars}",
+  statistic = "({std.error})",         
+  coef_map = mis_etiquetas,           
+  stars = TRUE,
+  gof_omit = '.*',
+  title = "Cruces Multinomial",# Limpia el final de la tabla
+  output = "kableExtra"
+) %>%
+  kable_classic(
+    full_width = FALSE, 
+    html_font = "Times New Roman"      # Tipografía de la imagen
+  ) %>%
+  kable_styling(
+    latex_options = c("scale_down", "hold_position"), # Escala en PDF
+    bootstrap_options = c("condensed")                # Compacta en HTML
+  ) %>%
+  row_spec(0, extra_css = "border-top: 2px solid black; border-bottom: 1px solid black;") %>%
+  footnote(
+    general = "Note: Standard errors in parentheses. Significance levels: * p < 0.05, ** p < 0.01, *** p < 0.001",
+    general_title = "Ref: childless_low_risk"
+  )
+```
+
+El modelo de regresión logística multinomial analizado utiliza a las mujeres catalogadas como sin hijos y de bajo riesgo (`childless_low_risk`) como categoría de referencia.
+
+El matrimonio es el predictor más fuerte de alta intensidad reproductiva. Para las mujeres sin hijos, estar casada aumenta la probabilidad de ser vista con alto riesgo de maternidad futura (β=0.75,p\<0.001). Sin embargo, este efecto es sustancialmente mayor para quienes ya son madres (β=1.86,p\<0.001). Esto indica que el matrimonio no solo señaliza un proximo inicio de familia, sino que actúa como un "acelerador" de la maternidad para quienes ya iniciaron su vida reproductiva.
+
+La edad avanzada tiene efectos divergentes según la paridad. En mujeres sin hijos, llegar a los 40 años reduce significativamente la probabilidad de ser categorizada con riesgo medio (β=−0.56,p\<0.01) o alto (β=−0.29,p=0.07). En contraste, para las madres, la edad avanzada dispara la probabilidad de ser vistas como `mother_low_risk` (β=2.60 a los 40 años; β=3.08 a los 45 años, p\<0.001). La perpepcion no percibe a la mujer de 45 años simplemente como alguien cuya ventana reproductiva acabó, sino que ademas la asigna como madre.
+
+La ocupación profesional actúa como un fuerte desincentivo para la categorización de maternidad. Ser profesional reduce la probabilidad de ser vista como proxima madre en todos los niveles de riesgo, con coeficientes que oscilan entre β=−0.39 y β=−0.96 (p\<0.001). Este hallazgo valida la idea de que la prioridad profesional es incompatible con la prioridad de maternidad.
+
+En cuanto a la dimensión racial, las mujeres negras presentan una probabilidad significativamente mayor de ser categorizadas como madres de alto riesgo (β=0.31,p=0.004). Este sesgo se complementa con la perspectiva del evaluador: los respondentes negros tienden a percibir mayores niveles de riesgo en los perfiles de mujeres sin hijos (β=1.03,p\<0.001).
+
+```{r}
+#| label: tbl-8
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Cruces con Interacción"
+
+
+modelsummary(
+  multinom_interacciones,
+  shape = term ~ response,             # Categorías en columnas
+  estimate = "{estimate}{stars}",
+  coef_map = mis_etiquetas,
+  statistic = "({std.error})",         
+  stars = TRUE,
+  gof_omit = '.*',
+  title = "Maternidad multinomial interacciones",# Limpia el final de la tabla
+  output = "kableExtra"
+) %>%
+  kable_classic(
+    full_width = FALSE, 
+    html_font = "Times New Roman"      # Tipografía de la imagen
+  ) %>%
+  kable_styling(
+    latex_options = c("scale_down", "hold_position"), # Escala en PDF
+    bootstrap_options = c("condensed")                # Compacta en HTML
+  ) %>%
+  row_spec(0, extra_css = "border-top: 2px solid black; border-bottom: 1px solid black;") %>%
+  footnote(
+    general = "Note: Standard errors in parentheses. Significance levels: * p < 0.05, ** p < 0.01, *** p < 0.001",
+    general_title = "Ref: childless_low_risk"
+  )
+```
+
+El nuevo análisis de categorías muestra que el matrimonio reconfigura la edad. Mientras que para las mujeres solteras cumplir 40 años marca el fin de la expectativa reproductiva, para las casadas la interacción es positiva y fuerte (β=1.58 en riesgo medio; β=0.70 en riesgo alto), lo que indica que el estatus civil extiende la ventana de riesgo percibido, transformando los 40 años de un momento de cierre en uno de "última oportunidad". \<- Revisar esta interpretacion.
+
+Por otro lado, la interacción entre edad y profesión no evidenció efectos significativos.
+
+```{r}
+#| label: tbl-9
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Modelos ordinales; No madre y Madre."
+
+tab_model(
+  ord_childless, ord_mother,
+  string.est = "Estimates",
+  transform = NULL,
+  keep = "^(?!.*\\|).*$",
+  p.style = "stars",
+  show.ci = FALSE,
+  collapse.se = TRUE,
+  dv.labels = c("Childless risk", "Mother risk"),
+pred.labels = c("Edad: 30", "Edad: 35", "Edad: 40", "Edad: 45", "Married", "Profesional", "Negra", "Latina", "Evaluador: Mujer", "Evaluador: gender3", "Evaluador: gender4", "Evaluador: Negro", "Evaluador, race3", "Evaluador: race4", "Evaluador: race5", "Evaluador: Raza6", "Evaluador: raza7", "Evaluador: eth2", "Evaluador: eth3", "Pefril 2", "Perfil 3", "Perfil 4", "Perfil 4", "Perfil 5", "Perfil 6"))
+
+```
+
+El análisis de los modelos ordinales revela que los determinantes del riesgo de maternidad futura operan bajo lógicas distintas según si la mujer fue percibida como madre. Para las mujeres catalogadas como sin hijos, el riesgo percibido está estrechamente vinculado a una ventana biológica de oportunidad que alcanza su punto máximo a los 30 años (β=0.33,p\<0.01) antes de iniciar un descenso significativo a partir de los 40 años (β=−0.30,p\<0.05). En contraste, para aquellas que ya son madres, no existe un repunte de riesgo a los 30 años; por el contrario, la expectativa de tener más hijos decrece de manera lineal con la edad, mostrando una caída drástica ya a los 35 años (β=−0.76,p\<0.001) que se profundiza al llegar a los 45 años (β=−2.25,p\<0.001). Se percibe un cierre reproductivo mas temprano en mujeres que ya han iniciado su maternidad que en aquellas que aún no lo han hecho.
+
+El matrimonio sigue favoreciendo la percepcion de riesgo de maternidad, aunque su impacto es notablemente más fuerte para las mujeres sin hijos (β=0.62,p\<0.001) que para las madres (β=0.34,p\<0.001). Mientras que en el primer grupo el matrimonio se interpreta como la señal principal para iniciar la trayectoria familiar, en el segundo funciona como una señal de continuidad más moderada. El estatus profesional, reduce significativamente el riesgo percibido solo en el grupo sin hijos (β=−0.33,p\<0.001), mientras que para las madres, el hecho de poseer una ocupación profesional no evidenció influir sobre la probabilidad de tener más hijos.
+
+Los respondentes identificados en la categoría resp_race2 (Evaluador negro) muestran tendencia a percibir niveles más altos de riesgo tanto para mujeres sin hijos (β=0.82,p\<0.001) como para madres (β=0.80,p\<0.001). Por el contrario, variables como la raza del perfil evaluado o el género del respondente no alcanzaron niveles de significancia estadística en estos modelos ordinales específicos.
+
+```{r}
+#| label: tbl-10
+#| echo: false
+#| message: false
+#| warning: false
+#| tbl-cap: "Cruces e interacciones adicionales"
+modelsummary(
+  multinom_exploratorio,
+  shape = term ~ response,             # Categorías en columnas
+  estimate = "{estimate}{stars}",
+  statistic = "({std.error})",         
+  stars = TRUE,
+  gof_omit = '.*',
+  title = "Maternidad interacciones 2",# Limpia el final de la tabla
+  output = "kableExtra"
+) %>%
+  kable_classic(
+    full_width = FALSE, 
+    html_font = "Times New Roman"      # Tipografía de la imagen
+  ) %>%
+  kable_styling(
+    latex_options = c("scale_down", "hold_position"), # Escala en PDF
+    bootstrap_options = c("condensed")                # Compacta en HTML
+  ) %>%
+  row_spec(0, extra_css = "border-top: 2px solid black; border-bottom: 1px solid black;") %>%
+  footnote(
+    general = "Note: Standard errors in parentheses. Significance levels: * p < 0.05, ** p < 0.01, *** p < 0.001",
+    general_title = "Ref: childless_low_risk"
+  )
+```
+
+Un hallazgo sutil pero consistente es que los coeficientes de la interacción entre matrimonio y raza (`marriedMarried:raceBlack` y `marriedMarried:raceLatina`) son negativos en casi todas las categorías de riesgo (entre -0.20 y -0.40). (No significativos)
+
+Esto podría sugerir que el matrimonio tiene un impacto "pro-maternidad" ligeramente menor para las mujeres negras y latinas que para las mujeres blancas. En las mujeres blancas, el matrimonio es una señal "obligatoria" para disparar la expectativa de hijos; mientras que a los otros grupos, se les pareciera asignar una alta probabilidad de maternidad independientemente de la presencia de vínculo matrimonial. (En todo caso, los efectos no son significativos.)
+
+Al observar la interacción entre raza y profesión, destaca que para las mujeres negras profesionales (`raceBlack:profProfessional`), el coeficiente es negativo para casi todos los perfiles de riesgo, excepto para `mother_high_risk` (β=0.07). (No significativo)
+
+En la categoría `mother_low_risk`, la interacción entre matrimonio y profesión es Particularmente positiva (β=0.38). (No significativa).
