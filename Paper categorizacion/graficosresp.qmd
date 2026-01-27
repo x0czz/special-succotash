@@ -1,0 +1,450 @@
+---
+title: "Visualización"
+format: html
+editor: visual
+execute:
+  warning: false
+  message: false
+---
+
+```{r}
+#| message: false
+#| warning: false
+#| include: false
+library(parameters)
+library(haven)
+library(tidyverse)
+library(sjPlot)
+library(MASS)
+library(nnet)
+library(ordinal)
+library(marginaleffects)
+library(modelsummary)
+library(kableExtra)
+library(margins)
+library(marginaleffects)
+library(purrr)
+library(ggplot2)
+options(scipen = 999)
+data_long_procesado <- readRDS("C:/Users/InBOT/Desktop/Paper categorizacion/data_long_procesado.rds")
+data_long <- data_long_procesado
+data_long_def <- readRDS("C:/Users/InBOT/Desktop/Paper categorizacion/DATASETFINAL.rds")
+
+data_long_def$categoria_excluyente <- as.factor(data_long_def$categoria_excluyente)
+data_long_def$categoria_excluyente <- relevel(data_long_def$categoria_excluyente, ref = "childless_low_risk")
+
+data_long_def$categoria_excluyente <- factor(data_long_def$categoria_excluyente, 
+    levels = c(
+      "childless_low_risk", 
+      "childless_med_risk", 
+      "childless_high_risk", 
+      "mother_low_risk", 
+      "mother_med_risk", 
+      "mother_high_risk"
+    ))
+
+multinom_8 <-  multinom(
+  categoria_excluyente ~ age + married + prof + race +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long_def
+)
+
+coef_8 <- summary(multinom_8)$coefficients
+se_8 <- summary(multinom_8)$standard.errors
+
+# Calcular estadísticos Z
+z_8 <- coef_8 / se_8
+
+# Calcular P-values (distribución normal de dos colas)
+p_8 <- (1 - pnorm(abs(z_8), 0, 1)) * 2
+
+
+
+data_long_nonnever <- data_long %>%
+  filter(potential != "Never") %>%
+  mutate(potential = droplevels(potential))
+table(data_long_nonnever$potential)
+
+data_long_nonnever$potential <- factor(
+  data_long_nonnever$potential,
+  levels = rev(levels(data_long_nonnever$potential)),
+  ordered = TRUE
+)
+
+
+
+modelo_ord <- clm( potential_ord~ age + married + prof + race + 
+                    resp_gender + resp_race + resp_eth + resp_parent + profile,
+                  data = data_long,
+                  link = "logit")
+
+modelo_multinom <- multinom(
+  potential ~ age + married + prof + race +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long
+)
+
+s <- summary(modelo_multinom)
+
+# Estadísticos z
+z <- s$coefficients / s$standard.errors
+
+# p-values (Wald test)
+p_values <- 2 * (1 - pnorm(abs(z)))
+
+
+modelo_ord_solomaternidad <- clm( potential_ord~ age + married + prof + race + 
+                     resp_gender + resp_race + resp_eth + resp_parent + profile,
+                   data = data_long_nonnever,
+                   link = "logit")
+
+modelo_ord_solomaternidad_parent <- clm( potential~ age + married + prof + race + parent+ resp_gender + resp_race + resp_eth + resp_parent + profile, data = data_long_nonnever, link = "logit")
+
+
+
+modelo_any_future_baby <- glm(
+  any_future_baby ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + resp_parent + profile,
+  data = data_long,
+  family = binomial(link = "logit")
+)
+
+modelo_multinom_parent <- multinom(formula = potential ~ age + married + prof + race + parent + resp_gender + resp_race + resp_eth + resp_parent + 
+    profile, data = data_long)
+
+z_vals <- summary(modelo_multinom_parent)$coefficients /
+          summary(modelo_multinom_parent)$standard.errors
+
+p_vals <- 2 * (1 - pnorm(abs(z_vals)))
+
+multinom_no_interacciones <- multinom(
+  categoria_excluyente ~ age + married + age + prof + race + 
+    resp_gender + resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+
+#SUBSETs PARA CHILDLESS Y MOTHER
+data_childless <- data_long_def[grepl("^childless", data_long_def$categoria_excluyente), ]
+
+
+data_mother <- data_long_def[grepl("^mother", data_long_def$categoria_excluyente), ]
+#APLICAR "ORDERED" A LA VARIABLE
+data_childless$categoria_excluyente <- factor(
+  data_childless$categoria_excluyente, 
+  levels = c("childless_low_risk", "childless_med_risk", "childless_high_risk"), 
+  ordered = TRUE
+)
+#APLICAR "ORDERED" A LA VARIABLE
+data_mother$categoria_excluyente <- factor(
+  data_mother$categoria_excluyente, 
+  levels = c("mother_low_risk", "mother_med_risk", "mother_high_risk"), 
+  ordered = TRUE
+)
+
+ord_childless <- polr(
+  categoria_excluyente ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + profile, 
+  data = data_childless, 
+  Hess = TRUE
+)
+
+ord_mother <- polr(
+  categoria_excluyente ~ age + married + prof + race + parent +
+    resp_gender + resp_race + resp_eth + profile, 
+  data = data_mother, 
+  Hess = TRUE
+)
+
+multinom_interacciones <- multinom(
+  categoria_excluyente ~ age * married + age * prof + race + 
+    resp_gender + resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+multinom_exploratorio <- multinom(
+  categoria_excluyente ~ age + married * race + prof * race + 
+    married * prof + resp_gender + 
+    resp_race + resp_eth + resp_parent + profile, 
+  data = data_long_def
+)
+
+
+model_ord_tab <- modelsummary::modelsummary(
+  modelo_ord,
+  coef_map = c(
+    "age30" = "30 years old",
+    "age40" = "40 years old",
+    "age45" = "45 years old",
+    "marriedMarried" = "Married",
+    "profProfessional occupation" = "Professional occupation",
+    "resp_race2" = "Respondent race 2",
+    "resp_race7" = "Respondent race 7",
+    "resp_eth3" = "Respondent ethnicity 3",
+    "profile4" = "Profile 4"
+  ),
+  coef_select = broom::tidy(modelo_ord) %>%
+    filter(term %in% c(
+      "age30", "age40", "age45",
+      "marriedMarried",
+      "profProfessional occupation",
+      "resp_race2", "resp_race7",
+      "resp_eth3",
+      "profile4"
+    )) %>%
+    pull(term),
+  statistic = "std.error",
+  stars = c('*' = .05, '**' = .01, '***' = .001),
+  output = "flextable"
+)
+
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| label: fig-ordinal
+#| fig-cap: "Efectos Marginales Promedio (AMCE)"
+#| fig-cap-location: top
+
+modelo_ord_AMCE <- polr(potential_ord ~ age + married + prof + race + 
+                   resp_gender + resp_race + resp_eth + resp_parent + profile,
+                   data = data_long, 
+                   Hess = TRUE, # Fundamental para que calcule errores estándar
+                   method = "logistic")
+
+amces_ord <- margins(modelo_ord_AMCE)
+
+mis_etiquetas_y <- c(
+  "age30" = "Edad: 30",
+  "age35" = "Edad: 35",
+  "age40" = "Edad: 40",
+  "age45" = "Edad: 45",
+  "marriedMarried" = "Married",
+  "parentMother" = "Madre",
+  "raceBlack" = "Negra",
+  "profProfessional occupation" = "Profesional",
+  "profile2" = "Perfil 2",
+  "profile3" = "Perfil 3",
+  "profile4" = "Perfil 4",
+  "profile5" = "Perfil 5",
+  "resp_gender2" = "Evaluador: Mujer",
+  "resp_race2" = "Evaluador: Negro",
+  "resp_race3" = "Evaluador: Asiático",
+  "resp_parent2" = "Evaluador: Padre",
+  "resp_race7" = "Evaluador: race7",
+  "resp_eth3" = "Evaluador: eth3"
+)
+
+
+resumen_tabla <- as.data.frame(summary(amces_ord))
+
+ggplot(resumen_tabla, aes(x = AME, y = reorder(factor, AME))) +
+  # Línea de referencia en 0 (la ponemos primero para que quede atrás de los puntos)
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red", size = 0.8) +
+  
+  # Puntos para el valor estimado (Corregido 'midnighfigue' a 'midnightblue')
+  geom_point(size = 3, color = "midnightblue") +
+  
+  # Barras de error (Cambiado geom_errorbar por geom_errorbarh para eje X)
+  geom_errorbarh(aes(xmin = lower, xmax = upper), 
+                 height = 0.2, color = "midnightblue") +
+  
+  # Aplicar etiquetas (Asegúrate de que 'mis_etiquetas_y' contenga todos los nombres de 'factor')
+  scale_y_discrete(labels = mis_etiquetas_y) +
+  
+  labs(
+    x = "Cambio en la Probabilidad",
+    y = "Atributos del Experimento"
+  ) +
+  theme_minimal()
+
+
+```
+
+
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| label: fig-multinom
+#| fig-cap: "AMCE: Probabilidad de Elección por Perfil"
+#| fig-cap-location: top
+#| fig-subcap: "Modelos binarios One-vs-Rest | Cambio en probabilidad absoluta"
+
+niveles <- unique(data_long_def$categoria_excluyente)
+
+amce_resultados <- map_df(niveles, function(lvl) {
+  
+  data_temp <- data_long_def %>%
+    mutate(y_binaria = as.numeric(categoria_excluyente == lvl))
+  
+  mod <- glm(y_binaria ~ age + married + prof + race + 
+             resp_gender + resp_race + resp_eth + resp_parent + profile, 
+             data = data_temp, family = binomial)
+  
+  # Al usar summary(), las columnas suelen llamarse 'factor', 'AME', 'lower', 'upper'
+  margenes <- summary(margins(mod)) %>%
+    mutate(categoria = lvl) %>%
+    rename(estimate = AME) # Renombramos AME a estimate para no fallar
+  
+  return(margenes)
+})
+
+etiquetas_categorias_ovr <- c(
+  "childless_low_risk"  = "Sin Hijos - Riesgo Bajo",
+  "childless_med_risk"  = "Sin Hijos - Riesgo Medio",
+  "childless_high_risk" = "Sin Hijos - Riesgo Alto",
+  "mother_low_risk"     = "Madre - Riesgo Bajo",
+  "mother_med_risk"     = "Madre - Riesgo Medio",
+  "mother_high_risk"    = "Madre - Riesgo Alto"
+)
+
+# Etiquetas para el eje Y (las mismas que ya tenías)
+mis_etiquetas_y <- c(
+  "age30" = "Edad: 30",
+  "age35" = "Edad: 35",
+  "age40" = "Edad: 40",
+  "age45" = "Edad: 45",
+  "marriedMarried" = "Married",
+  "parentMother" = "Madre",
+  "raceBlack" = "Negra",
+  "profProfessional occupation" = "Profesional",
+  "profile2" = "Perfil 2",
+  "profile3" = "Perfil 3",
+  "profile4" = "Perfil 4",
+  "profile5" = "Perfil 5",
+  "resp_gender2" = "Evaluador: Mujer",
+  "resp_race2" = "Evaluador: Negro",
+  "resp_race3" = "Evaluador: Asiático",
+  "resp_parent2" = "Evaluador: Padre",
+  "resp_race7" = "Evaluador: race7",
+  "resp_eth3" = "Evaluador: eth3"
+)
+
+
+# 1. Aseguramos que los niveles tengan un orden lógico para el gráfico
+amce_resultados <- amce_resultados %>%
+  mutate(categoria = factor(categoria, levels = niveles))
+
+
+ggplot(amce_resultados, aes(x = estimate, y = factor)) +
+  
+  geom_vline(xintercept = 0, linetype = "dotted", color = "red", size = 0.8) +
+  
+  scale_y_discrete(labels = mis_etiquetas_y) +
+  
+  # Puntos y barras horizontales
+  geom_point(aes(color = categoria), size = 2) +
+  geom_errorbarh(aes(xmin = lower, xmax = upper, color = categoria), 
+                 height = 0.2, size = 0.6) +
+  
+  
+  facet_wrap(~ categoria, 
+             ncol = 3, 
+             labeller = labeller(categoria = etiquetas_categorias_ovr)) + 
+  
+  # Etiquetas personalizadas en el eje Y
+  scale_y_discrete(labels = mis_etiquetas_y) +
+  
+  scale_x_continuous(labels = scales::percent_format(accuracy = 1)) +
+  theme_bw(base_size = 8) +
+  labs(
+       x = "Efecto Marginal Promedio (Cambio %)",
+       y = NULL) +
+  theme(legend.position = "none",
+        strip.background = element_rect(fill = "gray95"),
+        strip.text = element_text(face = "bold"),
+        panel.spacing = unit(1, "lines"),
+        axis.text.y = element_text(size = 9))
+```
+
+```{r}
+#| message: false
+#| warning: false
+#| echo: false
+#| label: fig-multinom2
+#| fig-cap: "Efectos Marginales Promedio (AMCE)"
+#| fig-cap-location: top
+#| fig-subcap: "Comparación vs. 'Childless Low Risk'"
+
+
+referencia <- "childless_low_risk"
+# Solo las categorías de interés
+categorias_objetivo <- c("childless_med_risk", "childless_high_risk", 
+                         "mother_low_risk", "mother_med_risk", "mother_high_risk")
+
+amce_vs_ref <- map_df(categorias_objetivo, function(lvl) {
+  
+  # Filtro de comparación directa
+  data_temp <- data_long_def %>%
+    filter(categoria_excluyente %in% c(referencia, lvl)) %>%
+    mutate(y_binaria = as.numeric(categoria_excluyente == lvl))
+  
+  mod <- glm(y_binaria ~ age + married + prof + race + 
+             resp_gender + resp_race + resp_eth + resp_parent + profile, 
+             data = data_temp, family = binomial)
+  
+  # Guardamos solo el nombre de la categoría 'lvl'
+  margenes <- summary(margins(mod)) %>%
+    mutate(categoria = lvl) %>% 
+    rename(estimate = AME)
+  
+  return(margenes)
+})
+
+
+mis_etiquetas <- c(
+  "age30" = "Edad: 30",
+  "age35" = "Edad: 35",
+  "age40" = "Edad: 40",
+  "age45" = "Edad: 45",
+  "marriedMarried" = "Married",
+  "parentMother" = "Madre",
+  "raceBlack" = "Negra",
+  "profProfessional occupation" = "Profesional",
+  "profile2" = "Perfil 2",
+  "profile3" = "Perfil 3",
+  "profile4" = "Perfil 4",
+  "profile5" = "Perfil 5",
+  "resp_gender2" = "Evaluador: Mujer",
+  "resp_race2" = "Evaluador: Negro",
+  "resp_race3" = "Evaluador: Asiático",
+  "resp_parent2" = "Evaluador: Padre",
+  "resp_race7" = "Evaluador: race7",
+  "resp_eth3" = "Evaluador: eth3"
+)
+
+etiquetas_categorias <- c(
+  "childless_med_risk"  = "Sin Hijos - Riesgo Medio",
+  "childless_high_risk" = "Sin Hijos - Riesgo Alto",
+  "mother_low_risk"     = "Madre - Riesgo Bajo",
+  "mother_med_risk"     = "Madre - Riesgo Medio",
+  "mother_high_risk"    = "Madre - Riesgo Alto"
+)
+# grafico
+ggplot(amce_vs_ref, aes(x = estimate, y = factor)) +
+  geom_vline(xintercept = 0, linetype = "dashed", color = "red", alpha = 0.6) +
+  geom_point(aes(color = categoria), size = 2) + 
+  geom_errorbarh(aes(xmin = lower, xmax = upper, color = categoria), 
+                 height = 0.2, size = 0.7) +
+  
+  facet_wrap(~ categoria, 
+             ncol = 3, 
+             labeller = labeller(categoria = etiquetas_categorias)) + 
+  
+  # Aquí usas tu mapa de etiquetas del eje Y (mis_etiquetas)
+  scale_y_discrete(labels = mis_etiquetas) +
+  
+  scale_x_continuous(labels = scales::label_percent(accuracy = 1)) +
+  scale_color_brewer(palette = "Dark2") + 
+  theme_minimal(base_size = 8) +
+  labs(
+       x = "Cambio en la probabilidad de elección",
+       y = NULL) +
+  theme(legend.position = "none",
+        strip.text = element_text(face = "bold", size = 10),
+        panel.spacing = unit(1.5, "lines"))
+```
